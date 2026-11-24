@@ -210,10 +210,12 @@ h2{
   padding:.3rem .7rem;background:var(--yellow);
 }
 .card .art{
-  height:110px;border:var(--line);background:var(--paper);
+  height:180px;border:var(--line);background:var(--paper);
   display:flex;align-items:center;justify-content:center;
   box-shadow:3px 3px 0 var(--ink);
+  overflow:hidden;
 }
+.card .art img{width:100%;height:100%;object-fit:cover;display:block}
 .card .art svg{width:72px;height:72px}
 .card.flag{grid-column:1/-1;background:var(--red)}
 .card.flag .art{background:var(--paper)}
@@ -222,7 +224,7 @@ h2{
 @media(min-width:760px){
   .card.b{grid-column:1/13}
   .card.flag{flex-direction:row;align-items:center;flex-wrap:wrap}
-  .card.flag .art{flex:0 0 170px;height:150px}
+  .card.flag .art{flex:0 0 200px;height:200px}
   .card.flag h3{font-size:clamp(3rem,6vw,4.6rem)}
 }
 @media(max-width:759px){
@@ -311,7 +313,7 @@ footer a{text-decoration-thickness:3px;text-underline-offset:4px}
       <!-- Prompt Party · flagship -->
       <a class="card flag reveal" href="https://prompt-party-nu.vercel.app" style="text-decoration:none;color:inherit">
         <div class="art" aria-hidden="true">
-          <svg viewBox="0 0 80 80"><rect x="8" y="8" width="64" height="64" rx="6" fill="#fff" stroke="#141210" stroke-width="6"/><circle cx="28" cy="28" r="6" fill="#141210"/><circle cx="52" cy="52" r="6" fill="#141210"/><circle cx="52" cy="28" r="6" fill="#141210"/><circle cx="28" cy="52" r="6" fill="#141210"/></svg>
+          <img src="prompt-party-icon.png" alt="">
         </div>
         <div>
           <span class="num">01</span>
@@ -328,7 +330,7 @@ footer a{text-decoration-thickness:3px;text-underline-offset:4px}
       <!-- Big Fat Lie -->
       <a class="card b reveal" href="https://big-fat-lie-wine.vercel.app" style="text-decoration:none;color:inherit">
         <div class="art" aria-hidden="true">
-          <svg viewBox="0 0 80 80"><rect x="14" y="6" width="52" height="68" rx="5" fill="#fff" stroke="#141210" stroke-width="6"/><path d="M22 20h36M22 32h24" stroke="#FF3D2E" stroke-width="6" stroke-linecap="round"/></svg>
+          <img src="big-fat-lie-icon.png" alt="">
         </div>
         <span class="num">02</span>
         <h3>Big Fat Lie</h3>
