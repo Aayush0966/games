@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aayush Budhathoki · Party Games</title>
+<meta name="description" content="A loud shelf of party games. Grab people, pick a card, start the night.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+/* ── Design tokens ─────────────────────────────────────────────
+   Red is the dominant voice (arcade cabinet, loudest primary on the page).
+   Yellow is the single accent, used only where the eye must land next.
+   Ink + cream are the neutral ground everything sits on.            */
+:root{
+  --paper:#FFF3E4;
+  --ink:#141210;
+  --red:#FF3D2E;
+  --yellow:#FFC700;
+  --disp:"Titan One", "Arial Black", sans-serif;
+  --body:"Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  --line:2px solid var(--ink);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:1.125rem;
+  line-height:1.55;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+::selection{background:var(--yellow);color:var(--ink)}
+a[href],button,summary{cursor:pointer}
+a[href]{color:var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+/* ── Identity motif ────────────────────────────────────────────
+   Thin ink outlines + small offset shadows on interactive/block
+   elements. Elevation belongs to the things you can press or pick,
+   like tokens on a board. Never soft shadows. */
+.card,.btn,.chip,.marquee,.scrawl{
+  border:var(--line);
+  box-shadow:4px 4px 0 var(--ink);
+}
+
+/* ── Header ─────────────────────────────────────────────────── */
+header{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;flex-wrap:wrap;
+  padding:1.1rem clamp(1rem,4vw,3rem);
+  border-bottom:var(--line);
+}
+.brand{
+  font-family:var(--disp);
+  font-size:1.5rem;
+  text-decoration:none;
+  display:inline-flex;align-items:center;gap:.6rem;
+}
+.brand .dot{width:16px;height:16px;background:var(--red);border:2px solid var(--ink);border-radius:50%}
+.backlink{
+  font-weight:700;text-decoration:none;
+  border:var(--line);background:var(--paper);
+  padding:.45rem .9rem;
+  box-shadow:3px 3px 0 var(--ink);
+  transition:transform .12s ease, box-shadow .12s ease;
+  display:inline-block;
+}
+.backlink:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink)}
+.backlink:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+
+/* ── Hero ──────────────────────────────────────────────────── */
+.hero{
+  position:relative;
+  padding:clamp(3rem,9vw,7rem) clamp(1rem,5vw,4rem) clamp(4rem,10vw,8rem);
+  overflow:hidden;
+}
+/* Scattered hard shapes. Reason: they are the repeated play gesture
+   (game pieces flung on a table), not wallpaper; they sit behind text
+   and never carry information. */
+.shape{position:absolute;pointer-events:none}
+.shape.star{width:80px;height:80px;top:9%;right:12%;animation:spin 14s linear infinite}
+.shape.cross{width:48px;height:48px;bottom:14%;right:26%;animation:bob 5s ease-in-out infinite}
+.shape.ring{width:60px;height:60px;top:22%;left:4%;border:12px solid var(--yellow);border-radius:50%;animation:bob 6s ease-in-out infinite reverse}
+.shape.blob{
+  width:56px;height:56px;background:var(--ink);bottom:10%;left:12%;
+  transform:rotate(12deg);
+}
+.shape.blob i{position:absolute;width:10px;height:10px;background:var(--paper);border-radius:50%}
+.shape.blob i:nth-child(1){top:10px;left:10px}
+.shape.blob i:nth-child(2){top:23px;left:23px}
+.shape.blob i:nth-child(3){bottom:10px;right:10px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{50%{transform:translateY(-12px)}}
+
+.kicker{
+  display:inline-block;
+  font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:.95rem;
+  background:var(--yellow);
+  border:var(--line);box-shadow:3px 3px 0 var(--ink);
+  padding:.35rem .8rem;
+  margin-bottom:1.6rem;
+}
+h1{
+  font-family:var(--disp);
+  font-weight:400;
+  font-size:clamp(4.2rem,15vw,11.5rem);
+  line-height:.86;
+  letter-spacing:-.01em;
+  text-transform:uppercase;
+}
+h1 .w2{color:var(--red);display:inline-block}
+h1 .bang{display:inline-block;margin-left:.06em}
+.hero p.lede{
+  max-width:34ch;
+  font-size:clamp(1.15rem,2.4vw,1.5rem);
+  font-weight:700;
+  margin:1.8rem 0 2.2rem;
+}
+.hero-actions{display:flex;gap:1.1rem;flex-wrap:wrap;align-items:center}
+
+/* Buttons: hard shapes, square corners (radius 0 on purpose, this is
+   a poster not a pill), solid offset shadow = elevation marker on the
+   one element you press. */
+.btn{
+  display:inline-block;
+  font-family:var(--disp);font-size:1.35rem;text-transform:uppercase;
+  text-decoration:none;color:var(--ink);
+  background:var(--red);
+  padding:1rem 1.9rem;
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+.btn.ghost{background:var(--paper);font-size:1.05rem;padding:.8rem 1.3rem}
+
+/* ── Ticker ──────────────────────────────────────────────────
+   The strip is a carnival barker: one sentence on a loop.
+   Loop > 5s, so it gets a real pause control (button). */
+.ticker-wrap{
+  border-top:var(--line);border-bottom:var(--line);
+  background:var(--red);
+  position:relative;
+}
+.marquee{
+  border:none;box-shadow:none;
+  display:flex;overflow:hidden;
+  font-family:var(--disp);
+  font-size:clamp(1.3rem,3vw,2rem);
+  text-transform:uppercase;
+  color:var(--ink);
+  padding:.7rem 0;
+  user-select:none;
+}
+.marquee .track{
+  display:flex;flex-shrink:0;min-width:100%;
+  justify-content:space-around;gap:2rem;
+  animation:tick 22s linear infinite;
+  padding-right:2rem;
+  white-space:nowrap;
+}
+.marquee .track span{padding:0 .8rem}
+@keyframes tick{to{transform:translateX(-100%)}}
+.marquee.paused .track{animation-play-state:paused}
+.ticker-btn{
+  position:absolute;top:50%;right:clamp(.5rem,3vw,2rem);transform:translateY(-50%);
+  font-family:var(--body);font-weight:800;font-size:.85rem;text-transform:uppercase;
+  background:var(--yellow);border:2px solid var(--ink);
+  padding:.35rem .8rem;box-shadow:3px 3px 0 var(--ink);
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.ticker-btn:hover{transform:translateY(-50%) translate(1px,1px);box-shadow:2px 2px 0 var(--ink)}
+
+/* ── Games ─────────────────────────────────────────────────── */
+.games{padding:clamp(3rem,8vw,6rem) clamp(1rem,5vw,4rem)}
+.sec-head{display:flex;align-items:baseline;gap:1.4rem;flex-wrap:wrap;margin-bottom:2.6rem}
+h2{
+  font-family:var(--disp);font-weight:400;text-transform:uppercase;
+  font-size:clamp(2.6rem,7vw,5rem);line-height:1;
+  display:inline-block;
+}
+.sec-head p{font-weight:700;max-width:44ch}
+.shelf{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  gap:clamp(1.2rem,3vw,2.2rem);
+}
+.card{
+  background:var(--paper);
+  padding:clamp(1.4rem,3vw,2.4rem);
+  display:flex;flex-direction:column;gap:1rem;
+  position:relative;
+  transition:transform .16s ease, box-shadow .16s ease;
+}
+.card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.card .num{
+  font-family:var(--disp);font-size:1rem;
+  background:var(--ink);color:var(--paper);
+  display:inline-block;padding:.15rem .7rem;align-self:flex-start;
+}
+.card h3{font-family:var(--disp);font-weight:400;font-size:clamp(1.9rem,4vw,2.9rem);line-height:1;text-transform:uppercase}
+.card .desc{font-size:1.05rem;font-weight:400;max-width:38ch}
+.card .chips{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:auto}
+.chip{
+  box-shadow:3px 3px 0 var(--ink);
+  font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;
+  padding:.3rem .7rem;background:var(--yellow);
+}
+.card .art{
+  height:110px;border:var(--line);background:var(--paper);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:3px 3px 0 var(--ink);
+}
+.card .art svg{width:72px;height:72px}
+.card.flag{grid-column:1/-1;background:var(--red)}
+.card.flag .art{background:var(--paper)}
+.card.flag .num{background:var(--ink)}
+.card.b{background:var(--yellow)}
+@media(min-width:760px){
+  .card.b{grid-column:1/13}
+  .card.flag{flex-direction:row;align-items:center;flex-wrap:wrap}
+  .card.flag .art{flex:0 0 170px;height:150px}
+  .card.flag h3{font-size:clamp(3rem,6vw,4.6rem)}
+}
+@media(max-width:759px){
+  .card.b{grid-column:1/-1}
+  .shape.ring,.shape.cross{display:none}
+}
+
+/* ── Outro strip ───────────────────────────────────────────── */
+.outro{
+  border-top:var(--line);
+  background:var(--yellow);
+  padding:clamp(2.5rem,6vw,4rem) clamp(1rem,5vw,4rem);
+  text-align:left;
+}
+.outro .btn{margin-top:1.6rem;display:inline-block}
+
+/* ── Footer ────────────────────────────────────────────────── */
+footer{
+  border-top:var(--line);
+  padding:2rem clamp(1rem,5vw,4rem);
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  font-weight:700;font-size:.95rem;
+}
+footer a{text-decoration-thickness:3px;text-underline-offset:4px}
+
+/* ── Reveal on scroll ──────────────────────────────────────── */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .5s ease,transform .5s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="#top"><span class="dot" aria-hidden="true"></span>Aayush Budhathoki</a>
+  <a class="backlink" href="https://aayushbudhathoki.com.np">&larr; back to my portfolio</a>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="page-title">
+    <svg class="shape star" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,2 61,38 98,38 68,60 79,97 50,74 21,97 32,60 2,38 39,38" fill="#FFC700" stroke="#141210" stroke-width="6"/></svg>
+    <svg class="shape cross" viewBox="0 0 60 60" aria-hidden="true"><path d="M22 4h16v18h18v16H38v18H22V38H4V22h18z" fill="#FF3D2E" stroke="#141210" stroke-width="5"/></svg>
+    <span class="shape ring" aria-hidden="true"></span>
+    <span class="shape blob" aria-hidden="true"><i></i><i></i><i></i></span>
+
+    <span class="kicker">Games for people in the same room</span>
+    <h1 id="page-title">Party<br><span class="w2">Games</span><span class="bang">!</span></h1>
+    <p class="lede">A loud shelf of games I make for friends. No app, no setup spiral. Grab people, pick a card, start the night.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#games" id="deal">See the games</a>
+      <a class="btn ghost" href="https://aayushbudhathoki.com.np">More work by me</a>
+    </div>
+  </section>
+
+  <div class="ticker-wrap">
+    <div class="marquee" id="marquee" aria-label="House slogans, scrolling">
+      <div class="track" aria-hidden="true">
+        <span>Arguing is the point</span><span>&#10038;</span>
+        <span>Loser does the dishes</span><span>&#10038;</span>
+        <span>House rules encouraged</span><span>&#10038;</span>
+        <span>Play loud</span><span>&#10038;</span>
+      </div>
+      <div class="track" aria-hidden="true">
+        <span>Arguing is the point</span><span>&#10038;</span>
+        <span>Loser does the dishes</span><span>&#10038;</span>
+        <span>House rules encouraged</span><span>&#10038;</span>
+        <span>Play loud</span><span>&#10038;</span>
+      </div>
+    </div>
+    <button class="ticker-btn" id="tickerBtn" aria-pressed="false">Pause</button>
+  </div>
+
+  <section class="games" id="games" aria-labelledby="games-title">
+    <div class="sec-head">
+      <h2 id="games-title">The shelf</h2>
+      <p>Two games so far. Pick one, gather the room, and let the evening run itself.</p>
+    </div>
+
+    <div class="shelf">
+      <!-- Prompt Party · flagship -->
+      <a class="card flag reveal" href="https://prompt-party-nu.vercel.app" style="text-decoration:none;color:inherit">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 80 80"><rect x="8" y="8" width="64" height="64" rx="6" fill="#fff" stroke="#141210" stroke-width="6"/><circle cx="28" cy="28" r="6" fill="#141210"/><circle cx="52" cy="52" r="6" fill="#141210"/><circle cx="52" cy="28" r="6" fill="#141210"/><circle cx="28" cy="52" r="6" fill="#141210"/></svg>
+        </div>
+        <div>
+          <span class="num">01</span>
+          <h3>Prompt Party</h3>
+          <p class="desc">Write a prompt, AI draws it, and the room guesses who wrote it. Guess Who, Sabotage, Draw Bad, The Impostor, and Guest Star — one room, endless rounds.</p>
+        </div>
+        <div class="chips">
+          <span class="chip">5 modes</span>
+          <span class="chip">AI-drawn</span>
+          <span class="chip">Play in browser</span>
+        </div>
+      </a>
+
+      <!-- Big Fat Lie -->
+      <a class="card b reveal" href="https://big-fat-lie-wine.vercel.app" style="text-decoration:none;color:inherit">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 80 80"><rect x="14" y="6" width="52" height="68" rx="5" fill="#fff" stroke="#141210" stroke-width="6"/><path d="M22 20h36M22 32h24" stroke="#FF3D2E" stroke-width="6" stroke-linecap="round"/></svg>
+        </div>
+        <span class="num">02</span>
+        <h3>Big Fat Lie</h3>
+        <p class="desc">Everyone writes a fake answer to a question. Spot the real one, fool the room, win the night. 145 questions across 12 categories.</p>
+        <div class="chips">
+          <span class="chip">145 questions</span>
+          <span class="chip">12 categories</span>
+          <span class="chip">Play in browser</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="outro" aria-labelledby="outro-title">
+    <h2 id="outro-title">Bring it to your table</h2>
+    <p style="max-width:44ch;font-weight:700">Want a game night built around these, or a custom game for a birthday, wedding, or team offsite? Say the word.</p>
+    <a class="btn" href="https://aayushbudhathoki.com.np">Get in touch via my portfolio</a>
+  </section>
+
+</main>
+
+<footer>
+  <span>Made by Aayush Budhathoki. Games, not apps.</span>
+  <a href="#top">Back to top</a>
+</footer>
+
+<script>
+/* Pause control for the looping ticker (moves >5s, so it needs one).
+   Two identical tracks = seamless loop; pausing freezes both. */
+(function(){
+  var mq=document.getElementById('marquee'),btn=document.getElementById('tickerBtn');
+  btn.addEventListener('click',function(){
+    var paused=mq.classList.toggle('paused');
+    btn.setAttribute('aria-pressed',String(paused));
+    btn.textContent=paused?'Play':'Pause';
+  });
+
+  /* Reveal-on-scroll: walks the eye down the shelf.
+     Everything is visible by default if JS never runs. */
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduced && 'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+      });
+    },{threshold:.15});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});
+  }
+
+  /* Confetti on "See the games": a one-shot celebration burst tied to
+     the click, not an ambient loop. Skipped under reduced motion. */
+  var deal=document.getElementById('deal');
+  if(deal && !reduced){
+    deal.addEventListener('click',function(){
+      var colors=['#FF3D2E','#FFC700','#141210','#FFF3E4'];
+      for(var i=0;i<36;i++){
+        var p=document.createElement('span');
+        var s=6+Math.random()*8;
+        p.style.cssText='position:fixed;z-index:99;width:'+s+'px;height:'+(s*1.4)+'px;'
+          +'background:'+colors[i%4]+';left:'+(10+Math.random()*80)+'vw;top:-20px;'
+          +'pointer-events:none;border:2px solid #141210;';
+        document.body.appendChild(p);
+        var dx=(Math.random()*160-80)+'px';
+        p.animate([
+          {transform:'translate(0,0) rotate(0deg)',opacity:1},
+          {transform:'translate('+dx+',105vh) rotate('+(Math.random()*720-360)+'deg)',opacity:.9}
+        ],{duration:1400+Math.random()*900,easing:'cubic-bezier(.2,.6,.4,1)'}).onfinish=(function(el){return function(){el.remove();};})(p);
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
