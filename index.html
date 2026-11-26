@@ -1,407 +1,618 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-view="v2">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aayush Budhathoki · Party Games</title>
-<meta name="description" content="A loud shelf of party games. Grab people, pick a card, start the night.">
+<meta name="description" content="Three multiplayer browser party games for friends in the same room.">
+<script>
+(function(){
+  try {
+    var saved = localStorage.getItem('games_view');
+    if (saved === 'v2' || saved === 'v5') document.documentElement.dataset.view = saved;
+  } catch (e) {}
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-/* ── Design tokens ─────────────────────────────────────────────
-   Red is the dominant voice (arcade cabinet, loudest primary on the page).
-   Yellow is the single accent, used only where the eye must land next.
-   Ink + cream are the neutral ground everything sits on.            */
 :root{
-  --paper:#FFF3E4;
-  --ink:#141210;
-  --red:#FF3D2E;
-  --yellow:#FFC700;
-  --disp:"Titan One", "Arial Black", sans-serif;
-  --body:"Bricolage Grotesque", "Trebuchet MS", sans-serif;
-  --line:2px solid var(--ink);
+  --serif:"Instrument Serif",Georgia,serif;
+  --mono:"Space Mono",monospace;
+  --bau:"Archivo Black","Arial Black",sans-serif;
+  --sans:"DM Sans",system-ui,-apple-system,sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
 body{
-  background:var(--paper);
-  color:var(--ink);
-  font-family:var(--body);
-  font-size:1.125rem;
-  line-height:1.55;
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
   overflow-x:hidden;
-  min-height:100vh;
+  transition:background-color .28s ease,color .28s ease;
 }
-::selection{background:var(--yellow);color:var(--ink)}
-a[href],button,summary{cursor:pointer}
-a[href]{color:var(--ink)}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+a[href],button{cursor:pointer}
+a[href]{color:inherit;text-decoration:none}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding-inline:clamp(1.1rem,4vw,2.5rem)}
 
-/* ── Identity motif ────────────────────────────────────────────
-   Thin ink outlines + small offset shadows on interactive/block
-   elements. Elevation belongs to the things you can press or pick,
-   like tokens on a board. Never soft shadows. */
-.card,.btn,.chip,.marquee,.scrawl{
+/* View visibility */
+html[data-view="v2"] .view-v5{display:none}
+html[data-view="v5"] .view-v2{display:none}
+
+/* ================================================================
+   VIEW 1 — v2 Risograph Print Zine (Terracotta & Cobalt)
+   ================================================================ */
+html[data-view="v2"]{
+  --paper:#E8CFC3;
+  --cream:#F3EAE1;
+  --cobalt:#192F6A;
+  --cobalt-soft:#3C4E80;
+  --vermilion:#B52A1A;
+  --canary:#F2B816;
+}
+html[data-view="v2"] body{
+  background:var(--paper);
+  color:var(--cobalt);
+  font-family:var(--mono);
+  font-size:.92rem;
+  line-height:1.55;
+}
+html[data-view="v2"] ::selection{background:var(--canary);color:var(--cobalt)}
+html[data-view="v2"] :focus-visible{outline:2.5px dashed var(--cobalt);outline-offset:4px}
+
+html[data-view="v2"] header{
+  padding-block:1.35rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  border-bottom:1.5px solid rgba(25,47,106,.22);
+}
+html[data-view="v2"] .brand{font-weight:700;font-size:.9rem;letter-spacing:.02em}
+html[data-view="v2"] .nav-actions{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+html[data-view="v2"] .nav-btn{
+  font-family:var(--mono);font-size:.8rem;font-weight:700;
+  padding:.38rem .85rem;border:1.5px solid var(--cobalt);background:transparent;color:var(--cobalt);
+  transition:background-color .18s ease,color .18s ease;
+}
+html[data-view="v2"] .nav-btn:hover{background:var(--cobalt);color:var(--cream)}
+
+/* v2 Cover Hero */
+.cover{
+  padding-block:clamp(2.2rem,6vw,4.5rem) clamp(2.5rem,5vw,4rem);
+  display:grid;grid-template-columns:1fr;gap:2.5rem;align-items:center;
+}
+@media(min-width:860px){.cover{grid-template-columns:1.1fr .9fr}}
+.issue{
+  font-size:.76rem;text-transform:uppercase;letter-spacing:.12em;color:var(--cobalt-soft);
+  margin-bottom:1rem;display:block;
+}
+.cover h1{
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(3.3rem,7.8vw,6.2rem);
+  line-height:.92;letter-spacing:-.02em;
+  margin-bottom:1.25rem;
+  animation:fadeUp .55s ease both;
+}
+.cover h1 em{font-style:italic;color:var(--vermilion)}
+.cover-copy{color:var(--cobalt-soft);max-width:44ch;margin-bottom:1.75rem}
+
+.ink-btn{
+  position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:.6rem;
+  font-weight:700;font-size:.86rem;text-transform:uppercase;letter-spacing:.06em;
+  padding:.85rem 1.4rem;border:2px solid var(--cobalt);color:var(--cobalt);
+  transition:color .25s ease;z-index:1;
+}
+.ink-btn::before{
+  content:"";position:absolute;inset:0;background:var(--cobalt);
+  transform:translateX(-101%);transition:transform .28s cubic-bezier(.2,.9,.3,1);z-index:-1;
+}
+.ink-btn:hover{color:var(--cream)}
+.ink-btn:hover::before{transform:translateX(0)}
+
+.prints{
+  position:relative;min-height:290px;display:flex;align-items:center;justify-content:center;
+}
+.polaroid{
+  width:clamp(140px,22vw,185px);
+  background:var(--cream);
+  padding:.55rem .55rem 1.45rem;
+  border:1.5px solid var(--cobalt);
+  box-shadow:6px 8px 0 rgba(25,47,106,.18);
+  transition:transform .32s cubic-bezier(.2,1.2,.35,1),box-shadow .3s ease;
+  position:relative;
+}
+.polaroid img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border:1px solid rgba(25,47,106,.2)}
+.polaroid span{
+  display:block;text-align:center;margin-top:.55rem;
+  font-family:var(--serif);font-style:italic;font-size:1.15rem;line-height:1;
+}
+.polaroid:nth-child(1){transform:rotate(-7deg) translate(16px,8px);z-index:1}
+.polaroid:nth-child(2){transform:rotate(2deg) translateY(-14px);z-index:3}
+.polaroid:nth-child(3){transform:rotate(8deg) translate(-16px,12px);z-index:2}
+.polaroid:hover{transform:rotate(0deg) translateY(-16px) scale(1.08) !important;z-index:6;box-shadow:10px 14px 0 rgba(25,47,106,.24)}
+
+/* v2 Editorial Spreads */
+.spreads{display:grid;gap:2.2rem;padding-bottom:clamp(3.5rem,7vw,5.5rem)}
+.spread{
+  background:var(--cream);
+  border:2px solid var(--cobalt);
+  display:grid;grid-template-columns:1fr;
+  overflow:hidden;
+  opacity:0;transform:translateY(22px);
+  transition:opacity .55s ease,transform .55s cubic-bezier(.2,.9,.3,1);
+}
+.spread.vis{opacity:1;transform:none}
+@media(min-width:820px){
+  .spread{grid-template-columns:300px 1fr}
+  .spread:nth-child(even){grid-template-columns:1fr 300px}
+  .spread:nth-child(even) .spread-art{order:2}
+}
+.spread-art{
+  padding:1.4rem;
+  display:flex;align-items:center;justify-content:center;
+  border-bottom:2px solid var(--cobalt);
+}
+@media(min-width:820px){
+  .spread-art{border-bottom:0;border-right:2px solid var(--cobalt)}
+  .spread:nth-child(even) .spread-art{border-right:0;border-left:2px solid var(--cobalt)}
+}
+.spread:nth-child(1) .spread-art{background:#F5D97E}
+.spread:nth-child(2) .spread-art{background:#E89E8E}
+.spread:nth-child(3) .spread-art{background:#BAC4DA}
+.spread-art img{
+  width:min(100%,230px);aspect-ratio:1/1;object-fit:cover;display:block;
+  border:2px solid var(--cobalt);
+  transition:transform .38s cubic-bezier(.2,1.15,.35,1);
+}
+.spread:hover .spread-art img{transform:rotate(-2.5deg) scale(1.04)}
+.spread-body{
+  padding:clamp(1.5rem,3.5vw,2.6rem);
+  display:flex;flex-direction:column;justify-content:space-between;gap:1.25rem;
+}
+.spread-top{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:var(--cobalt-soft);
+}
+.spread-body h2{
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(2.3rem,4.5vw,3.4rem);
+  line-height:.95;margin-top:.35rem;
+}
+.quote{
+  font-family:var(--serif);font-style:italic;
+  font-size:1.28rem;line-height:1.3;color:var(--vermilion);
+  border-left:3px solid var(--cobalt);padding-left:.95rem;
+}
+.summary{color:var(--cobalt-soft);max-width:52ch}
+.spread-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  padding-top:1rem;border-top:1px dashed rgba(25,47,106,.3);
+}
+.specs{font-size:.78rem;font-weight:700}
+
+html[data-view="v2"] footer{
+  border-top:2px solid var(--cobalt);
+  background:var(--cream);
+  padding-block:1.5rem;
+}
+html[data-view="v2"] .foot-inner{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  font-size:.82rem;color:var(--cobalt-soft);
+}
+html[data-view="v2"] .flinks{display:flex;gap:1.15rem;flex-wrap:wrap}
+html[data-view="v2"] footer a{color:var(--cobalt);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+
+/* ================================================================
+   VIEW 2 — v5 Bauhaus Modular Mosaic (Sky & Biscuit)
+   ================================================================ */
+html[data-view="v5"]{
+  --bg:#D4E0E7;
+  --cream:#EDE4D3;
+  --ink:#171A1F;
+  --muted:#474F59;
+  --butter:#F4CA4B;
+  --coral:#EC6A54;
+  --mint:#53B89E;
+  --line:2px solid var(--ink);
+}
+html[data-view="v5"] body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  line-height:1.5;
+}
+html[data-view="v5"] ::selection{background:var(--butter);color:var(--ink)}
+html[data-view="v5"] :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+html[data-view="v5"] header{
+  padding-block:1.25rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+}
+html[data-view="v5"] .brand{
+  font-family:var(--bau);font-size:1.05rem;letter-spacing:-.02em;text-transform:uppercase;color:var(--ink);
+}
+html[data-view="v5"] .nav-actions{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+html[data-view="v5"] .nav-btn{
+  font-family:var(--sans);font-weight:700;font-size:.86rem;padding:.45rem .95rem;
+  border:var(--line);background:var(--cream);color:var(--ink);
+  transition:background-color .15s ease,color .15s ease;
+}
+html[data-view="v5"] .nav-btn:hover{background:var(--ink);color:var(--cream)}
+
+/* v5 Mosaic */
+main{flex:1}
+.mosaic{
+  display:grid;grid-template-columns:1fr;gap:1rem;
+  padding-bottom:clamp(3rem,6vw,4.5rem);
+}
+@media(min-width:860px){
+  .mosaic{grid-template-columns:repeat(12,1fr);gap:1rem}
+}
+.tile{
   border:var(--line);
-  box-shadow:4px 4px 0 var(--ink);
+  background:var(--cream);
+  overflow:hidden;
+  opacity:0;transform:translateY(16px);
+  transition:opacity .48s ease,transform .48s cubic-bezier(.2,.9,.3,1);
 }
+.tile.vis{opacity:1;transform:none}
 
-/* ── Header ─────────────────────────────────────────────────── */
-header{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:1rem;flex-wrap:wrap;
-  padding:1.1rem clamp(1rem,4vw,3rem);
+.t-hero{
+  background:var(--butter);
+  padding:clamp(1.6rem,4vw,2.8rem);
+  display:flex;flex-direction:column;justify-content:space-between;gap:1.2rem;
+}
+.t-hero h1{
+  font-family:var(--bau);
+  font-size:clamp(2.8rem,6.5vw,5.2rem);
+  line-height:.9;letter-spacing:-.03em;text-transform:uppercase;
+}
+.t-hero p{font-size:1.02rem;font-weight:500;max-width:40ch}
+
+.t-dice{
+  background:var(--coral);
+  padding:1.6rem;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;text-align:center;
+}
+.die-btn{
+  width:96px;height:96px;border-radius:20px;border:var(--line);background:var(--cream);
+  display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);
+  padding:18px;gap:6px;place-items:center;
+  transition:transform .42s cubic-bezier(.2,1.3,.4,1),background-color .2s ease;
+}
+.die-btn:hover{transform:rotate(12deg) scale(1.06);background:var(--butter)}
+.die-btn.rolling{transform:rotate(360deg) scale(.92)}
+.pip{width:11px;height:11px;border-radius:50%;background:var(--ink);opacity:0}
+.pip.on{opacity:1}
+.dice-out{font-weight:700;font-size:.95rem}
+.dice-out a{text-decoration:underline;text-underline-offset:4px}
+
+.t-pp{display:grid;grid-template-columns:1fr}
+@media(min-width:720px){.t-pp{grid-template-columns:280px 1fr}}
+.pp-visual{
+  background:var(--butter);padding:1.4rem;
+  display:flex;align-items:center;justify-content:center;
   border-bottom:var(--line);
 }
-.brand{
-  font-family:var(--disp);
-  font-size:1.5rem;
-  text-decoration:none;
-  display:inline-flex;align-items:center;gap:.6rem;
+@media(min-width:720px){.pp-visual{border-bottom:0;border-right:var(--line)}}
+.pp-visual img{
+  width:min(100%,215px);aspect-ratio:1/1;object-fit:cover;display:block;
+  border-radius:50%;border:var(--line);
+  transition:transform .38s cubic-bezier(.2,1.2,.35,1);
 }
-.brand .dot{width:16px;height:16px;background:var(--red);border:2px solid var(--ink);border-radius:50%}
-.backlink{
-  font-weight:700;text-decoration:none;
-  border:var(--line);background:var(--paper);
-  padding:.45rem .9rem;
-  box-shadow:3px 3px 0 var(--ink);
-  transition:transform .12s ease, box-shadow .12s ease;
-  display:inline-block;
+.t-pp:hover .pp-visual img{transform:rotate(-6deg) scale(1.05)}
+.pp-body{padding:clamp(1.4rem,3vw,2.2rem);display:flex;flex-direction:column;gap:1rem}
+.mod-label{font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.pp-body h2,.bfl-body h2,.zb-body h2{
+  font-family:var(--bau);font-size:clamp(1.75rem,3vw,2.35rem);line-height:1;text-transform:uppercase;
 }
-.backlink:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink)}
-.backlink:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.mode-tabs{display:flex;flex-wrap:wrap;gap:.4rem}
+.mtab{
+  font-size:.76rem;font-weight:700;padding:.32rem .7rem;border:1.5px solid var(--ink);
+  background:transparent;color:var(--ink);
+  transition:background-color .15s ease,color .15s ease;
+}
+.mtab.on,.mtab:hover{background:var(--ink);color:var(--cream)}
+.mode-note{font-size:.92rem;color:var(--muted);min-height:2.7em}
 
-/* ── Hero ──────────────────────────────────────────────────── */
-.hero{
-  position:relative;
-  padding:clamp(3rem,9vw,7rem) clamp(1rem,5vw,4rem) clamp(4rem,10vw,8rem);
-  overflow:hidden;
-}
-/* Scattered hard shapes. Reason: they are the repeated play gesture
-   (game pieces flung on a table), not wallpaper; they sit behind text
-   and never carry information. */
-.shape{position:absolute;pointer-events:none}
-.shape.star{width:80px;height:80px;top:9%;right:12%;animation:spin 14s linear infinite}
-.shape.cross{width:48px;height:48px;bottom:14%;right:26%;animation:bob 5s ease-in-out infinite}
-.shape.ring{width:60px;height:60px;top:22%;left:4%;border:12px solid var(--yellow);border-radius:50%;animation:bob 6s ease-in-out infinite reverse}
-.shape.blob{
-  width:56px;height:56px;background:var(--ink);bottom:10%;left:12%;
-  transform:rotate(12deg);
-}
-.shape.blob i{position:absolute;width:10px;height:10px;background:var(--paper);border-radius:50%}
-.shape.blob i:nth-child(1){top:10px;left:10px}
-.shape.blob i:nth-child(2){top:23px;left:23px}
-.shape.blob i:nth-child(3){bottom:10px;right:10px}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes bob{50%{transform:translateY(-12px)}}
-
-.kicker{
-  display:inline-block;
-  font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:.95rem;
-  background:var(--yellow);
-  border:var(--line);box-shadow:3px 3px 0 var(--ink);
-  padding:.35rem .8rem;
-  margin-bottom:1.6rem;
-}
-h1{
-  font-family:var(--disp);
-  font-weight:400;
-  font-size:clamp(4.2rem,15vw,11.5rem);
-  line-height:.86;
-  letter-spacing:-.01em;
-  text-transform:uppercase;
-}
-h1 .w2{color:var(--red);display:inline-block}
-h1 .bang{display:inline-block;margin-left:.06em}
-.hero p.lede{
-  max-width:34ch;
-  font-size:clamp(1.15rem,2.4vw,1.5rem);
-  font-weight:700;
-  margin:1.8rem 0 2.2rem;
-}
-.hero-actions{display:flex;gap:1.1rem;flex-wrap:wrap;align-items:center}
-
-/* Buttons: hard shapes, square corners (radius 0 on purpose, this is
-   a poster not a pill), solid offset shadow = elevation marker on the
-   one element you press. */
-.btn{
-  display:inline-block;
-  font-family:var(--disp);font-size:1.35rem;text-transform:uppercase;
-  text-decoration:none;color:var(--ink);
-  background:var(--red);
-  padding:1rem 1.9rem;
-  transition:transform .12s ease, box-shadow .12s ease;
-}
-.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
-.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
-.btn.ghost{background:var(--paper);font-size:1.05rem;padding:.8rem 1.3rem}
-
-/* ── Ticker ──────────────────────────────────────────────────
-   The strip is a carnival barker: one sentence on a loop.
-   Loop > 5s, so it gets a real pause control (button). */
-.ticker-wrap{
-  border-top:var(--line);border-bottom:var(--line);
-  background:var(--red);
-  position:relative;
-}
-.marquee{
-  border:none;box-shadow:none;
-  display:flex;overflow:hidden;
-  font-family:var(--disp);
-  font-size:clamp(1.3rem,3vw,2rem);
-  text-transform:uppercase;
-  color:var(--ink);
-  padding:.7rem 0;
-  user-select:none;
-}
-.marquee .track{
-  display:flex;flex-shrink:0;min-width:100%;
-  justify-content:space-around;gap:2rem;
-  animation:tick 22s linear infinite;
-  padding-right:2rem;
-  white-space:nowrap;
-}
-.marquee .track span{padding:0 .8rem}
-@keyframes tick{to{transform:translateX(-100%)}}
-.marquee.paused .track{animation-play-state:paused}
-.ticker-btn{
-  position:absolute;top:50%;right:clamp(.5rem,3vw,2rem);transform:translateY(-50%);
-  font-family:var(--body);font-weight:800;font-size:.85rem;text-transform:uppercase;
-  background:var(--yellow);border:2px solid var(--ink);
-  padding:.35rem .8rem;box-shadow:3px 3px 0 var(--ink);
-  transition:transform .12s ease, box-shadow .12s ease;
-}
-.ticker-btn:hover{transform:translateY(-50%) translate(1px,1px);box-shadow:2px 2px 0 var(--ink)}
-
-/* ── Games ─────────────────────────────────────────────────── */
-.games{padding:clamp(3rem,8vw,6rem) clamp(1rem,5vw,4rem)}
-.sec-head{display:flex;align-items:baseline;gap:1.4rem;flex-wrap:wrap;margin-bottom:2.6rem}
-h2{
-  font-family:var(--disp);font-weight:400;text-transform:uppercase;
-  font-size:clamp(2.6rem,7vw,5rem);line-height:1;
-  display:inline-block;
-}
-.sec-head p{font-weight:700;max-width:44ch}
-.shelf{
-  display:grid;
-  grid-template-columns:repeat(12,1fr);
-  gap:clamp(1.2rem,3vw,2.2rem);
-}
-.card{
-  background:var(--paper);
-  padding:clamp(1.4rem,3vw,2.4rem);
-  display:flex;flex-direction:column;gap:1rem;
-  position:relative;
-  transition:transform .16s ease, box-shadow .16s ease;
-}
-.card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
-.card .num{
-  font-family:var(--disp);font-size:1rem;
-  background:var(--ink);color:var(--paper);
-  display:inline-block;padding:.15rem .7rem;align-self:flex-start;
-}
-.card h3{font-family:var(--disp);font-weight:400;font-size:clamp(1.9rem,4vw,2.9rem);line-height:1;text-transform:uppercase}
-.card .desc{font-size:1.05rem;font-weight:400;max-width:38ch}
-.card .chips{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:auto}
-.chip{
-  box-shadow:3px 3px 0 var(--ink);
-  font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;
-  padding:.3rem .7rem;background:var(--yellow);
-}
-.card .art{
-  height:180px;border:var(--line);background:var(--paper);
+.t-bfl,.t-zb{display:flex;flex-direction:column}
+.bfl-top{
+  background:var(--coral);padding:1.35rem;border-bottom:var(--line);
   display:flex;align-items:center;justify-content:center;
-  box-shadow:3px 3px 0 var(--ink);
-  overflow:hidden;
 }
-.card .art img{width:100%;height:100%;object-fit:cover;display:block}
-.card .art svg{width:72px;height:72px}
-.card.flag{grid-column:1/-1;background:var(--red)}
-.card.flag .art{background:var(--paper)}
-.card.flag .num{background:var(--ink)}
-.card.b{background:var(--yellow)}
-@media(min-width:760px){
-  .card.b{grid-column:1/13}
-  .card.flag{flex-direction:row;align-items:center;flex-wrap:wrap}
-  .card.flag .art{flex:0 0 200px;height:200px}
-  .card.flag h3{font-size:clamp(3rem,6vw,4.6rem)}
+.zb-top{
+  background:var(--mint);padding:1.35rem;border-bottom:var(--line);
+  display:flex;align-items:center;justify-content:center;
 }
-@media(max-width:759px){
-  .card.b{grid-column:1/-1}
-  .shape.ring,.shape.cross{display:none}
+.bfl-top img,.zb-top img{
+  width:180px;aspect-ratio:1/1;object-fit:cover;display:block;border:var(--line);
+  transition:transform .36s ease;
+}
+.t-bfl:hover .bfl-top img{transform:scale(1.06) rotate(2deg)}
+.t-zb:hover .zb-top img{transform:scale(1.06) rotate(-2deg)}
+.bfl-body,.zb-body{flex:1;padding:1.45rem;display:flex;flex-direction:column;gap:.85rem}
+.bfl-body p,.zb-body p{font-size:.94rem;color:var(--muted)}
+
+.quip-box{
+  background:var(--bg);border:1.5px solid var(--ink);padding:.68rem .85rem;
+  font-size:.84rem;display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+}
+.quip-next{
+  font-size:.72rem;font-weight:700;text-transform:uppercase;padding:.24rem .55rem;
+  border:1.5px solid var(--ink);background:var(--butter);color:var(--ink);flex-shrink:0;
+  transition:background-color .15s ease,color .15s ease;
+}
+.quip-next:hover{background:var(--ink);color:var(--cream)}
+
+.go-bar{
+  margin-top:auto;
+  display:flex;align-items:center;justify-content:space-between;gap:.75rem;
+  padding:.78rem 1rem;border:var(--line);background:var(--ink);color:var(--cream);
+  font-family:var(--bau);font-size:.9rem;text-transform:uppercase;letter-spacing:.02em;
+  transition:background-color .16s ease,color .16s ease;
+}
+.go-bar:hover{background:var(--butter);color:var(--ink)}
+
+@media(min-width:860px){
+  .t-hero{grid-column:1/9}
+  .t-dice{grid-column:9/13}
+  .t-pp{grid-column:1/13}
+  .t-bfl{grid-column:1/7}
+  .t-zb{grid-column:7/13}
 }
 
-/* ── Outro strip ───────────────────────────────────────────── */
-.outro{
+html[data-view="v5"] footer{
   border-top:var(--line);
-  background:var(--yellow);
-  padding:clamp(2.5rem,6vw,4rem) clamp(1rem,5vw,4rem);
-  text-align:left;
+  background:var(--cream);
+  padding-block:1.35rem;
 }
-.outro .btn{margin-top:1.6rem;display:inline-block}
-
-/* ── Footer ────────────────────────────────────────────────── */
-footer{
-  border-top:var(--line);
-  padding:2rem clamp(1rem,5vw,4rem);
-  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
-  font-weight:700;font-size:.95rem;
+html[data-view="v5"] .foot-inner{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  font-size:.86rem;color:var(--muted);
 }
-footer a{text-decoration-thickness:3px;text-underline-offset:4px}
+html[data-view="v5"] .flinks{display:flex;gap:1.1rem;flex-wrap:wrap}
+html[data-view="v5"] footer a{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:4px}
 
-/* ── Reveal on scroll ──────────────────────────────────────── */
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .5s ease,transform .5s ease}
-.reveal.in{opacity:1;transform:translateY(0)}
-
-@media (prefers-reduced-motion: reduce){
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none !important;transition:none !important}
-  .reveal{opacity:1;transform:none}
+  .spread,.tile{opacity:1;transform:none}
 }
 </style>
 </head>
 <body>
 
-<header>
-  <a class="brand" href="#top"><span class="dot" aria-hidden="true"></span>Aayush Budhathoki</a>
-  <a class="backlink" href="https://aayushbudhathoki.com.np">&larr; back to my portfolio</a>
+<header class="wrap">
+  <a class="brand" href="#top">Aayush Budhathoki</a>
+  <div class="nav-actions">
+    <button type="button" class="nav-btn" id="switchBtn">Switch</button>
+    <a class="nav-btn" href="https://aayushbudhathoki.com.np">Portfolio &#8599;</a>
+  </div>
 </header>
 
-<main id="top">
-
-  <section class="hero" aria-labelledby="page-title">
-    <svg class="shape star" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,2 61,38 98,38 68,60 79,97 50,74 21,97 32,60 2,38 39,38" fill="#FFC700" stroke="#141210" stroke-width="6"/></svg>
-    <svg class="shape cross" viewBox="0 0 60 60" aria-hidden="true"><path d="M22 4h16v18h18v16H38v18H22V38H4V22h18z" fill="#FF3D2E" stroke="#141210" stroke-width="5"/></svg>
-    <span class="shape ring" aria-hidden="true"></span>
-    <span class="shape blob" aria-hidden="true"><i></i><i></i><i></i></span>
-
-    <span class="kicker">Games for people in the same room</span>
-    <h1 id="page-title">Party<br><span class="w2">Games</span><span class="bang">!</span></h1>
-    <p class="lede">A loud shelf of games I make for friends. No app, no setup spiral. Grab people, pick a card, start the night.</p>
-    <div class="hero-actions">
-      <a class="btn" href="#games" id="deal">See the games</a>
-      <a class="btn ghost" href="https://aayushbudhathoki.com.np">More work by me</a>
-    </div>
-  </section>
-
-  <div class="ticker-wrap">
-    <div class="marquee" id="marquee" aria-label="House slogans, scrolling">
-      <div class="track" aria-hidden="true">
-        <span>Arguing is the point</span><span>&#10038;</span>
-        <span>Loser does the dishes</span><span>&#10038;</span>
-        <span>House rules encouraged</span><span>&#10038;</span>
-        <span>Play loud</span><span>&#10038;</span>
+<main id="top" class="wrap">
+  <!-- VIEW 1: v2 Risograph Print Zine -->
+  <div class="view-v2">
+    <section class="cover" aria-labelledby="title-v2">
+      <div>
+        <span class="issue">Edition 03 &mdash; Party Games</span>
+        <h1 id="title-v2">Games for the <em>living</em> room.</h1>
+        <p class="cover-copy">Three browser party games made for phones around the same table. Share one 4-letter code and start arguing.</p>
+        <a class="ink-btn" href="#games-light">Read the issue &darr;</a>
       </div>
-      <div class="track" aria-hidden="true">
-        <span>Arguing is the point</span><span>&#10038;</span>
-        <span>Loser does the dishes</span><span>&#10038;</span>
-        <span>House rules encouraged</span><span>&#10038;</span>
-        <span>Play loud</span><span>&#10038;</span>
+
+      <div class="prints" aria-label="Game mascots">
+        <a class="polaroid" href="https://prompt-party-nu.vercel.app"><img src="prompt-party-icon.png" alt=""><span>Prompt Party</span></a>
+        <a class="polaroid" href="https://big-fat-lie-wine.vercel.app"><img src="big-fat-lie-icon.png" alt=""><span>Big Fat Lie</span></a>
+        <a class="polaroid" href="https://zingerbread.vercel.app"><img src="zingerbread-icon.png" alt=""><span>Zingerbread</span></a>
       </div>
-    </div>
-    <button class="ticker-btn" id="tickerBtn" aria-pressed="false">Pause</button>
+    </section>
+
+    <section class="spreads" id="games-light" aria-label="Game spreads">
+      <article class="spread">
+        <div class="spread-art"><img src="prompt-party-icon.png" alt=""></div>
+        <div class="spread-body">
+          <div>
+            <div class="spread-top"><span>No. 01</span><span>5 Modes &middot; AI-Drawn</span></div>
+            <h2>Prompt Party</h2>
+          </div>
+          <p class="quote">&ldquo;Write something ridiculous, watch the AI draw it, then guess who's to blame.&rdquo;</p>
+          <p class="summary">Play Guess Who, Sabotage, Draw Bad, The Impostor, and Guest Star inside a single room with zero setup.</p>
+          <div class="spread-foot">
+            <span class="specs">Same-room party &middot; Free in browser</span>
+            <a class="ink-btn" href="https://prompt-party-nu.vercel.app">Play Prompt Party &#8599;</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="spread">
+        <div class="spread-art"><img src="big-fat-lie-icon.png" alt=""></div>
+        <div class="spread-body">
+          <div>
+            <div class="spread-top"><span>No. 02</span><span>145 Questions &middot; 12 Categories</span></div>
+            <h2>Big Fat Lie</h2>
+          </div>
+          <p class="quote">&ldquo;You don't need to know the truth — you just need a better lie.&rdquo;</p>
+          <p class="summary">Everyone invents a fake answer to a weird trivia question. Spot the real one, fool the room, and take the points.</p>
+          <div class="spread-foot">
+            <span class="specs">2+ players &middot; 6 rounds</span>
+            <a class="ink-btn" href="https://big-fat-lie-wine.vercel.app">Play Big Fat Lie &#8599;</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="spread">
+        <div class="spread-art"><img src="zingerbread-icon.png" alt=""></div>
+        <div class="spread-body">
+          <div>
+            <div class="spread-top"><span>No. 03</span><span>142 Prompts &middot; Schmitty Host</span></div>
+            <h2>Zingerbread</h2>
+          </div>
+          <p class="quote">&ldquo;No right answers, only funny ones — vote Left or Right on the better quip.&rdquo;</p>
+          <p class="summary">Write quick answers to oddball prompts on your phone, duel head-to-head, and survive The Last Lash or Thriplash finale.</p>
+          <div class="spread-foot">
+            <span class="specs">3&ndash;8 players &middot; Head-to-head</span>
+            <a class="ink-btn" href="https://zingerbread.vercel.app">Play Zingerbread &#8599;</a>
+          </div>
+        </div>
+      </article>
+    </section>
   </div>
 
-  <section class="games" id="games" aria-labelledby="games-title">
-    <div class="sec-head">
-      <h2 id="games-title">The shelf</h2>
-      <p>Two games so far. Pick one, gather the room, and let the evening run itself.</p>
+  <!-- VIEW 2: v5 Bauhaus Modular Mosaic -->
+  <div class="view-v5">
+    <div class="mosaic">
+      <section class="tile t-hero vis" aria-labelledby="title-v5">
+        <span class="mod-label">Browser Party Games</span>
+        <h1 id="title-v5">Party<br>Games</h1>
+        <p>Grab people in the same room, pick a block below, share the 4-letter code, and play right on your phones.</p>
+      </section>
+
+      <aside class="tile t-dice vis" aria-label="Random game roller">
+        <button type="button" class="die-btn" id="dieBtn" aria-label="Roll to pick a random game"></button>
+        <div class="dice-out" id="dieOut">Tap the die to pick a game</div>
+      </aside>
+
+      <article class="tile t-pp" data-reveal>
+        <div class="pp-visual"><img src="prompt-party-icon.png" alt=""></div>
+        <div class="pp-body">
+          <span class="mod-label">01 &middot; AI-Drawn Party &middot; 5 Modes</span>
+          <h2>Prompt Party</h2>
+          <div class="mode-tabs" role="tablist" aria-label="Prompt Party modes">
+            <button type="button" class="mtab on" data-m="0">Guess Who</button>
+            <button type="button" class="mtab" data-m="1">Sabotage</button>
+            <button type="button" class="mtab" data-m="2">Draw Bad</button>
+            <button type="button" class="mtab" data-m="3">Impostor</button>
+            <button type="button" class="mtab" data-m="4">Guest Star</button>
+          </div>
+          <p class="mode-note" id="modeNote">Write a weird prompt, AI illustrates all of them, and the room guesses who wrote what.</p>
+          <a class="go-bar" href="https://prompt-party-nu.vercel.app"><span>Play Prompt Party</span><span>&#8599;</span></a>
+        </div>
+      </article>
+
+      <article class="tile t-bfl" data-reveal>
+        <div class="bfl-top"><img src="big-fat-lie-icon.png" alt=""></div>
+        <div class="bfl-body">
+          <span class="mod-label">02 &middot; 145 Questions &middot; 2+ Players</span>
+          <h2>Big Fat Lie</h2>
+          <p>Write a fake answer to a strange trivia prompt, spot the real truth among the lies, and collect points for fooling the room.</p>
+          <a class="go-bar" href="https://big-fat-lie-wine.vercel.app"><span>Play Big Fat Lie</span><span>&#8599;</span></a>
+        </div>
+      </article>
+
+      <article class="tile t-zb" data-reveal>
+        <div class="zb-top"><img src="zingerbread-icon.png" alt=""></div>
+        <div class="zb-body">
+          <span class="mod-label">03 &middot; 142 Prompts &middot; 3&ndash;8 Players</span>
+          <h2>Zingerbread</h2>
+          <p>No right answers, only funny ones. Write quick quips on your phone and battle head-to-head while the room votes.</p>
+          <div class="quip-box">
+            <span id="schmittyLine">&ldquo;Schmitty here. Get weird, vote honest, no mercy.&rdquo;</span>
+            <button type="button" class="quip-next" id="quipBtn">Next</button>
+          </div>
+          <a class="go-bar" href="https://zingerbread.vercel.app"><span>Play Zingerbread</span><span>&#8599;</span></a>
+        </div>
+      </article>
     </div>
-
-    <div class="shelf">
-      <!-- Prompt Party · flagship -->
-      <a class="card flag reveal" href="https://prompt-party-nu.vercel.app" style="text-decoration:none;color:inherit">
-        <div class="art" aria-hidden="true">
-          <img src="prompt-party-icon.png" alt="">
-        </div>
-        <div>
-          <span class="num">01</span>
-          <h3>Prompt Party</h3>
-          <p class="desc">Write a prompt, AI draws it, and the room guesses who wrote it. Guess Who, Sabotage, Draw Bad, The Impostor, and Guest Star — one room, endless rounds.</p>
-        </div>
-        <div class="chips">
-          <span class="chip">5 modes</span>
-          <span class="chip">AI-drawn</span>
-          <span class="chip">Play in browser</span>
-        </div>
-      </a>
-
-      <!-- Big Fat Lie -->
-      <a class="card b reveal" href="https://big-fat-lie-wine.vercel.app" style="text-decoration:none;color:inherit">
-        <div class="art" aria-hidden="true">
-          <img src="big-fat-lie-icon.png" alt="">
-        </div>
-        <span class="num">02</span>
-        <h3>Big Fat Lie</h3>
-        <p class="desc">Everyone writes a fake answer to a question. Spot the real one, fool the room, win the night. 145 questions across 12 categories.</p>
-        <div class="chips">
-          <span class="chip">145 questions</span>
-          <span class="chip">12 categories</span>
-          <span class="chip">Play in browser</span>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <section class="outro" aria-labelledby="outro-title">
-    <h2 id="outro-title">Bring it to your table</h2>
-    <p style="max-width:44ch;font-weight:700">Want a game night built around these, or a custom game for a birthday, wedding, or team offsite? Say the word.</p>
-    <a class="btn" href="https://aayushbudhathoki.com.np">Get in touch via my portfolio</a>
-  </section>
-
+  </div>
 </main>
 
 <footer>
-  <span>Made by Aayush Budhathoki. Games, not apps.</span>
-  <a href="#top">Back to top</a>
+  <div class="wrap foot-inner">
+    <span>Made by <a href="https://aayushbudhathoki.com.np">Aayush Budhathoki</a> &amp; <a href="https://aaryandhakal.com.np">Aaryan Dhakal</a></span>
+    <div class="flinks">
+      <a href="https://aayushbudhathoki.com.np">aayushbudhathoki.com.np &#8599;</a>
+      <a href="https://aaryandhakal.com.np">aaryandhakal.com.np &#8599;</a>
+    </div>
+  </div>
 </footer>
 
 <script>
-/* Pause control for the looping ticker (moves >5s, so it needs one).
-   Two identical tracks = seamless loop; pausing freezes both. */
 (function(){
-  var mq=document.getElementById('marquee'),btn=document.getElementById('tickerBtn');
-  btn.addEventListener('click',function(){
-    var paused=mq.classList.toggle('paused');
-    btn.setAttribute('aria-pressed',String(paused));
-    btn.textContent=paused?'Play':'Pause';
-  });
+  var root = document.documentElement;
+  var switchBtn = document.getElementById('switchBtn');
+  var revealTargets = Array.prototype.slice.call(document.querySelectorAll('.spread, [data-reveal]'));
 
-  /* Reveal-on-scroll: walks the eye down the shelf.
-     Everything is visible by default if JS never runs. */
-  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(!reduced && 'IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
-      });
-    },{threshold:.15});
-    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
-  } else {
-    document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});
+  function syncReveal(){
+    revealTargets.forEach(function(el){
+      if (el.offsetParent === null) return;
+      var rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.95) el.classList.add('vis');
+    });
   }
 
-  /* Confetti on "See the games": a one-shot celebration burst tied to
-     the click, not an ambient loop. Skipped under reduced motion. */
-  var deal=document.getElementById('deal');
-  if(deal && !reduced){
-    deal.addEventListener('click',function(){
-      var colors=['#FF3D2E','#FFC700','#141210','#FFF3E4'];
-      for(var i=0;i<36;i++){
-        var p=document.createElement('span');
-        var s=6+Math.random()*8;
-        p.style.cssText='position:fixed;z-index:99;width:'+s+'px;height:'+(s*1.4)+'px;'
-          +'background:'+colors[i%4]+';left:'+(10+Math.random()*80)+'vw;top:-20px;'
-          +'pointer-events:none;border:2px solid #141210;';
-        document.body.appendChild(p);
-        var dx=(Math.random()*160-80)+'px';
-        p.animate([
-          {transform:'translate(0,0) rotate(0deg)',opacity:1},
-          {transform:'translate('+dx+',105vh) rotate('+(Math.random()*720-360)+'deg)',opacity:.9}
-        ],{duration:1400+Math.random()*900,easing:'cubic-bezier(.2,.6,.4,1)'}).onfinish=(function(el){return function(){el.remove();};})(p);
-      }
+  function applyView(v, persist){
+    root.dataset.view = v;
+    if (persist){
+      try { localStorage.setItem('games_view', v); } catch (e) {}
+    }
+    requestAnimationFrame(syncReveal);
+  }
+
+  applyView(root.dataset.view === 'v5' ? 'v5' : 'v2', false);
+  switchBtn.addEventListener('click', function(){
+    applyView(root.dataset.view === 'v5' ? 'v2' : 'v5', true);
+  });
+
+  /* v5 Dark Mode Interactive 3x3 Dice Roller */
+  var faces = { 1:[4], 2:[2,6], 3:[2,4,6], 4:[0,2,6,8], 5:[0,2,4,6,8], 6:[0,2,3,5,6,8] };
+  var picks = [
+    { name: 'Prompt Party', url: 'https://prompt-party-nu.vercel.app' },
+    { name: 'Big Fat Lie', url: 'https://big-fat-lie-wine.vercel.app' },
+    { name: 'Zingerbread', url: 'https://zingerbread.vercel.app' }
+  ];
+  var dieBtn = document.getElementById('dieBtn'), dieOut = document.getElementById('dieOut');
+  for (var i = 0; i < 9; i++){ var s = document.createElement('span'); s.className = 'pip'; dieBtn.appendChild(s); }
+  function setFace(n){
+    var pips = dieBtn.children;
+    for (var j = 0; j < 9; j++) pips[j].classList.toggle('on', faces[n].indexOf(j) >= 0);
+  }
+  setFace(5);
+  dieBtn.addEventListener('click', function(){
+    dieBtn.classList.add('rolling');
+    setTimeout(function(){ dieBtn.classList.remove('rolling'); }, 420);
+    var roll = 1 + Math.floor(Math.random() * 6);
+    setFace(roll);
+    var g = picks[(roll - 1) % 3];
+    dieOut.innerHTML = 'Rolled ' + roll + ': <a href="' + g.url + '">Play ' + g.name + ' &rarr;</a>';
+  });
+
+  /* v5 Prompt Party Mode Tabs */
+  var notes = [
+    'Write a weird prompt, AI illustrates all of them, and the room guesses who wrote what.',
+    'Everyone tries to ruin the prompt on purpose — bluff your way out when the art drops.',
+    'Write the worst possible description so the AI produces glorious nonsense.',
+    'One player gets a slightly different prompt and has to blend in with the room.',
+    'Draft a celebrity lookalike prompt from the bank and guide guesses with close hints.'
+  ];
+  var noteEl = document.getElementById('modeNote');
+  var mtabs = Array.prototype.slice.call(document.querySelectorAll('.mtab'));
+  mtabs.forEach(function(b){
+    b.addEventListener('click', function(){
+      mtabs.forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      noteEl.textContent = notes[Number(b.dataset.m)];
     });
+  });
+
+  /* v5 Schmitty Quote Cycler */
+  var lines = [
+    '"Schmitty here. Get weird, vote honest, no mercy."',
+    '"QUIPLASH! A clean sweep! Somebody frame that answer."',
+    '"JINX! Same exact brain cell, zero points for either of you."',
+    '"Final round. One prompt, one vote each, massive points."'
+  ];
+  var li = 0, sEl = document.getElementById('schmittyLine'), qBtn = document.getElementById('quipBtn');
+  if (qBtn) qBtn.addEventListener('click', function(){ li = (li + 1) % lines.length; sEl.textContent = lines[li]; });
+
+  /* Scroll reveal across both modes */
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) e.target.classList.add('vis'); });
+    }, { threshold: .1 });
+    revealTargets.forEach(function(el){ io.observe(el); });
+  } else {
+    revealTargets.forEach(function(el){ el.classList.add('vis'); });
   }
 })();
 </script>
