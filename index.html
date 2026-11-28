@@ -5,14 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aayush Budhathoki · Party Games</title>
 <meta name="description" content="Four multiplayer browser party games for friends in the same room.">
-<script>
-(function(){
-  try {
-    var saved = localStorage.getItem('games_view_pref');
-    if (saved === 'v2' || saved === 'v5') document.documentElement.dataset.view = saved;
-  } catch (e) {}
-})();
-</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -354,14 +346,14 @@ main{flex:1}
 }
 .quip-next:hover{background:var(--ink);color:var(--cream)}
 
-.go-bar{
+a.go-bar{
   margin-top:auto;
   display:flex;align-items:center;justify-content:space-between;gap:.75rem;
   padding:.78rem 1rem;border:var(--line);background:var(--ink);color:var(--cream);
   font-family:var(--bau);font-size:.9rem;text-transform:uppercase;letter-spacing:.02em;
   transition:background-color .16s ease,color .16s ease;
 }
-.go-bar:hover{background:var(--butter);color:var(--ink)}
+a.go-bar:hover{background:var(--butter);color:var(--ink)}
 
 @media(min-width:860px){
   .t-hero{grid-column:1/9}
@@ -397,7 +389,6 @@ html[data-view="v5"] footer a{color:var(--ink);font-weight:700;text-decoration:u
 <header class="wrap">
   <a class="brand" href="#top">Aayush Budhathoki</a>
   <div class="nav-actions">
-    <button type="button" class="nav-btn" id="switchBtn">Switch</button>
     <a class="nav-btn" href="https://aayushbudhathoki.com.np">Portfolio &#8599;</a>
   </div>
 </header>
@@ -569,7 +560,6 @@ html[data-view="v5"] footer a{color:var(--ink);font-weight:700;text-decoration:u
 <script>
 (function(){
   var root = document.documentElement;
-  var switchBtn = document.getElementById('switchBtn');
   var revealTargets = Array.prototype.slice.call(document.querySelectorAll('.spread, [data-reveal]'));
 
   function syncReveal(){
@@ -580,18 +570,8 @@ html[data-view="v5"] footer a{color:var(--ink);font-weight:700;text-decoration:u
     });
   }
 
-  function applyView(v, persist){
-    root.dataset.view = v;
-    if (persist){
-      try { localStorage.setItem('games_view_pref', v); } catch (e) {}
-    }
-    requestAnimationFrame(syncReveal);
-  }
-
-  applyView(root.dataset.view === 'v5' ? 'v5' : 'v2', false);
-  switchBtn.addEventListener('click', function(){
-    applyView(root.dataset.view === 'v5' ? 'v2' : 'v5', true);
-  });
+  root.dataset.view = 'v5';
+  requestAnimationFrame(syncReveal);
 
   /* v5 Dark Mode Interactive 3x3 Dice Roller */
   var faces = { 1:[4], 2:[2,6], 3:[2,4,6], 4:[0,2,6,8], 5:[0,2,4,6,8], 6:[0,2,3,5,6,8] };
