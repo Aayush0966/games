@@ -8,7 +8,7 @@
 <script>
 (function(){
   try {
-    var saved = localStorage.getItem('games_view');
+    var saved = localStorage.getItem('games_view_pref');
     if (saved === 'v2' || saved === 'v5') document.documentElement.dataset.view = saved;
   } catch (e) {}
 })();
@@ -583,7 +583,7 @@ html[data-view="v5"] footer a{color:var(--ink);font-weight:700;text-decoration:u
   function applyView(v, persist){
     root.dataset.view = v;
     if (persist){
-      try { localStorage.setItem('games_view', v); } catch (e) {}
+      try { localStorage.setItem('games_view_pref', v); } catch (e) {}
     }
     requestAnimationFrame(syncReveal);
   }
