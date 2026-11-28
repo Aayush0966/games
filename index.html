@@ -1,640 +1,512 @@
-<!DOCTYPE html>
-<html lang="en" data-view="v5">
+<!doctype html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aayush Budhathoki · Party Games</title>
-<meta name="description" content="Four multiplayer browser party games for friends in the same room.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --serif:"Instrument Serif",Georgia,serif;
-  --mono:"Space Mono",monospace;
-  --bau:"Archivo Black","Arial Black",sans-serif;
-  --sans:"DM Sans",system-ui,-apple-system,sans-serif;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
-body{
-  min-height:100dvh;
-  display:flex;
-  flex-direction:column;
-  overflow-x:hidden;
-  transition:background-color .28s ease,color .28s ease;
-}
-a[href],button{cursor:pointer}
-a[href]{color:inherit;text-decoration:none}
-.wrap{width:100%;max-width:1120px;margin:0 auto;padding-inline:clamp(1.1rem,4vw,2.5rem)}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f8f6ef">
+  <script>
+    (() => {
+      const key = 'party-games.table-lighting';
+      const device = matchMedia('(prefers-color-scheme: dark)');
+      let preference;
+      let switchButton;
+      try { preference = localStorage.getItem(key); } catch {}
 
-/* View visibility */
-html[data-view="v2"] .view-v5{display:none}
-html[data-view="v5"] .view-v2{display:none}
+      function lightTheTable() {
+        const night = preference === 'night' || (preference !== 'day' && device.matches);
+        document.documentElement.dataset.lighting = night ? 'night' : 'day';
+        document.querySelector('meta[name="theme-color"]').content = night ? '#15221e' : '#f8f6ef';
+        if (switchButton) {
+          switchButton.setAttribute('aria-pressed', String(night));
+          switchButton.title = night ? 'Bring daylight back to the table' : 'Play by moonlight';
+        }
+      }
 
-/* ================================================================
-   VIEW 1 — v2 Risograph Print Zine (Terracotta & Cobalt)
-   ================================================================ */
-html[data-view="v2"]{
-  --paper:#E8CFC3;
-  --cream:#F3EAE1;
-  --cobalt:#192F6A;
-  --cobalt-soft:#3C4E80;
-  --vermilion:#B52A1A;
-  --canary:#F2B816;
-}
-html[data-view="v2"] body{
-  background:var(--paper);
-  color:var(--cobalt);
-  font-family:var(--mono);
-  font-size:.92rem;
-  line-height:1.55;
-}
-html[data-view="v2"] ::selection{background:var(--canary);color:var(--cobalt)}
-html[data-view="v2"] :focus-visible{outline:2.5px dashed var(--cobalt);outline-offset:4px}
+      lightTheTable();
+      device.addEventListener('change', lightTheTable);
+      window.addEventListener('storage', event => {
+        if (event.key === key || event.key === null) {
+          preference = event.newValue;
+          lightTheTable();
+        }
+      });
+      document.addEventListener('DOMContentLoaded', () => {
+        switchButton = document.getElementById('after-hours');
+        lightTheTable();
+        switchButton.addEventListener('click', () => {
+          preference = document.documentElement.dataset.lighting === 'night' ? 'day' : 'night';
+          lightTheTable();
+          try { localStorage.setItem(key, preference); } catch {}
+        });
+        switchButton.hidden = false;
+      });
+    })();
+  </script>
+  <title>Party Games · Aayush Budhathoki &amp; Aaryan Dhakal</title>
+  <meta name="description" content="Four free browser party games for friends around the same table. Pick a game, share the room code, and play on your phones.">
+  <link rel="preload" href="fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face {
+      font-family: "Instrument Serif";
+      src: url("fonts/instrument-serif-regular.woff2") format("woff2");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Instrument Serif";
+      src: url("fonts/instrument-serif-italic.woff2") format("woff2");
+      font-weight: 400;
+      font-style: italic;
+      font-display: swap;
+    }
 
-html[data-view="v2"] header{
-  padding-block:1.35rem;
-  display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
-  border-bottom:1.5px solid rgba(25,47,106,.22);
-}
-html[data-view="v2"] .brand{font-weight:700;font-size:.9rem;letter-spacing:.02em}
-html[data-view="v2"] .nav-actions{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
-html[data-view="v2"] .nav-btn{
-  font-family:var(--mono);font-size:.8rem;font-weight:700;
-  padding:.38rem .85rem;border:1.5px solid var(--cobalt);background:transparent;color:var(--cobalt);
-  transition:background-color .18s ease,color .18s ease;
-}
-html[data-view="v2"] .nav-btn:hover{background:var(--cobalt);color:var(--cream)}
+    :root {
+      color-scheme: light dark;
+      --paper: light-dark(#f8f6ef, #15221e);
+      --card: light-dark(#fdfbf6, #202f29);
+      --green: light-dark(#193c32, #f0e8ce);
+      --red: light-dark(#ad3e2d, #f3a080);
+      --muted: light-dark(#535c54, #bec8b9);
+      --rule: light-dark(#cccac0, #435249);
+      --control-line: light-dark(#a4ada1, #758579);
+      --hover: light-dark(#eaece2, #31433a);
+      --primary-ink: light-dark(#fffdf4, #17251e);
+      --primary-hover: light-dark(#285442, #fff2d7);
+      --guide: light-dark(#e9ece3, #1c2c25);
+      --guide-line: light-dark(#bdc7b9, #495a4e);
+      --backdrop: light-dark(rgb(19 37 29 / 43%), rgb(5 14 9 / 72%));
+      --print-blend: multiply;
+      --print-filter: none;
+      --serif: "Instrument Serif", Georgia, serif;
+      --sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Courier New", monospace;
+      color: var(--green);
+      background: var(--paper);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    :root[data-lighting="day"] { color-scheme: light; }
+    :root[data-lighting="night"] { color-scheme: dark; }
+    :root[data-lighting="night"] .cover-art { --print-blend: screen; --print-filter: url(#moonlit-ink); }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-lighting]) .cover-art { --print-blend: screen; --print-filter: url(#moonlit-ink); }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body, h1, h2, h3, h4, p, ol { margin: 0; }
+    body { line-height: 1.5; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { color: inherit; cursor: pointer; font: inherit; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font-family: inherit; }
+    img { display: block; max-width: 100%; }
+    :focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
+    ::selection { color: var(--card); background: var(--red); }
+    [hidden] { display: none !important; }
+    .wrap { width: min(1216px, 88%); margin-inline: auto; }
+    .icon { width: 1.05em; height: 1.05em; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .skip { position: absolute; z-index: 5; top: .75rem; left: .75rem; padding: .65rem 1rem; background: var(--card); transform: translateY(-180%); }
+    .skip:focus { transform: none; }
+    .label { font: 600 .69rem/1.35 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .with-js { display: none !important; }
+    .interactive .with-js { display: inline-flex !important; }
 
-/* v2 Cover Hero */
-.cover{
-  padding-block:clamp(2.2rem,6vw,4.5rem) clamp(2.5rem,5vw,4rem);
-  display:grid;grid-template-columns:1fr;gap:2.5rem;align-items:center;
-}
-@media(min-width:860px){.cover{grid-template-columns:1.1fr .9fr}}
-.issue{
-  font-size:.76rem;text-transform:uppercase;letter-spacing:.12em;color:var(--cobalt-soft);
-  margin-bottom:1rem;display:block;
-}
-.cover h1{
-  font-family:var(--serif);font-weight:400;
-  font-size:clamp(3.3rem,7.8vw,6.2rem);
-  line-height:.92;letter-spacing:-.02em;
-  margin-bottom:1.25rem;
-  animation:fadeUp .55s ease both;
-}
-.cover h1 em{font-style:italic;color:var(--vermilion)}
-.cover-copy{color:var(--cobalt-soft);max-width:44ch;margin-bottom:1.75rem}
+    /* Masthead */
+    .masthead { border-bottom: 1px solid var(--rule); }
+    .masthead-inner { min-height: 76px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 2rem; }
+    .wordmark { justify-self: start; display: inline-flex; align-items: center; gap: .8rem; font: 400 2.05rem/1 var(--serif); letter-spacing: -.035em; white-space: nowrap; }
+    .brand-die { width: 29px; height: 29px; border-radius: 6px; background: var(--red); color: var(--paper); transform: rotate(-12deg); display: grid; place-items: center; box-shadow: inset -2px -2px 0 #792b20; }
+    .brand-die::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: currentColor; box-shadow: -6px -6px, 6px -6px, -6px 6px, 6px 6px; }
+    .main-nav { display: flex; align-items: center; gap: 2.1rem; }
+    .main-nav a, .portfolio { font-size: .85rem; font-weight: 550; }
+    .main-nav a { padding-block: .55rem; }
+    .main-nav a:hover, .footer a:hover, .text-button:hover { color: var(--red); text-decoration: underline; text-underline-offset: 4px; }
+    .masthead-tools { justify-self: end; display: flex; align-items: center; gap: 1rem; }
+    .portfolio { display: inline-flex; gap: .55rem; align-items: center; padding: .48rem .95rem; border: 1px solid var(--control-line); border-radius: 100px; }
+    .portfolio:hover { border-color: var(--green); background: var(--hover); }
+    .table-switch { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 44px; padding: .3rem .45rem; border: 0; border-radius: .4rem; background: transparent; white-space: nowrap; font-size: .82rem; font-weight: 550; }
+    .table-switch:hover { background: var(--hover); }
+    .light-card { position: relative; width: 19px; height: 25px; transform-style: preserve-3d; transform: perspective(140px) rotate(-10deg); transition: transform .45s ease; }
+    .table-switch[aria-pressed="true"] .light-card { transform: perspective(140px) rotate(8deg) rotateY(180deg); }
+    .card-face { position: absolute; inset: 0; display: grid; place-items: center; border: 1px solid currentColor; border-radius: 3px; backface-visibility: hidden; }
+    .card-face::before, .card-face::after { content: ""; position: absolute; width: 2px; height: 2px; background: currentColor; transform: rotate(45deg); }
+    .card-face::before { top: 2px; left: 2px; }
+    .card-face::after { bottom: 2px; right: 2px; }
+    .card-face .icon { width: 13px; height: 13px; }
+    .sun-face { color: #97442b; background: #fff4dd; }
+    .moon-face { color: #efe1b5; background: #293c38; transform: rotateY(180deg); }
 
-.ink-btn{
-  position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:.6rem;
-  font-weight:700;font-size:.86rem;text-transform:uppercase;letter-spacing:.06em;
-  padding:.85rem 1.4rem;border:2px solid var(--cobalt);color:var(--cobalt);
-  transition:color .25s ease;z-index:1;
-}
-.ink-btn::before{
-  content:"";position:absolute;inset:0;background:var(--cobalt);
-  transform:translateX(-101%);transition:transform .28s cubic-bezier(.2,.9,.3,1);z-index:-1;
-}
-.ink-btn:hover{color:var(--cream)}
-.ink-btn:hover::before{transform:translateX(0)}
+    /* Cover */
+    .cover { display: grid; grid-template-columns: 1fr 1.02fr; align-items: center; column-gap: 3%; padding-block: clamp(2.8rem, 4.5vw, 4.7rem); }
+    .cover-copy { position: relative; }
+    .eyebrow { display: flex; align-items: center; gap: .65rem; color: var(--red); }
+    .eyebrow::before { content: ""; width: 1.6rem; height: 1px; background: currentColor; }
+    h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; }
+    h1 { margin-block: 1.1rem 1.2rem; font-size: clamp(4.75rem, 8.1vw, 7.65rem); line-height: .89; letter-spacing: -.043em; }
+    h1 em { display: block; margin-top: .075em; font-weight: 400; color: var(--red); }
+    .intro { color: var(--muted); max-width: 47ch; font-size: clamp(.98rem, 1.22vw, 1.08rem); line-height: 1.6; }
+    .cover-actions, .dialog-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; }
+    .cover-actions { margin-top: 1.5rem; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: .68rem; border-radius: .46rem; border: 1px solid var(--control-line); background: transparent; padding: .7rem 1.05rem; min-height: 44px; font-size: .86rem; line-height: 1.4; font-weight: 600; transition: background-color .18s, border-color .18s, transform .18s; }
+    .button:hover { border-color: var(--green); background: var(--hover); transform: translateY(-1px); }
+    .button.primary { background: var(--green); color: var(--primary-ink); border-color: var(--green); }
+    .button.primary:hover { background: var(--primary-hover); }
+    .cover-art { width: 100%; height: auto; mix-blend-mode: var(--print-blend); filter: var(--print-filter); }
 
-.prints{
-  position:relative;min-height:290px;display:flex;align-items:center;justify-content:center;
-}
-.polaroid{
-  width:clamp(140px,22vw,185px);
-  background:var(--cream);
-  padding:.55rem .55rem 1.45rem;
-  border:1.5px solid var(--cobalt);
-  box-shadow:6px 8px 0 rgba(25,47,106,.18);
-  transition:transform .32s cubic-bezier(.2,1.2,.35,1),box-shadow .3s ease;
-  position:relative;
-}
-.polaroid img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border:1px solid rgba(25,47,106,.2)}
-.polaroid span{
-  display:block;text-align:center;margin-top:.55rem;
-  font-family:var(--serif);font-style:italic;font-size:1.15rem;line-height:1;
-}
-.polaroid:nth-child(1){transform:rotate(-9deg) translate(24px,10px);z-index:1}
-.polaroid:nth-child(2){transform:rotate(-3deg) translate(8px,-12px);z-index:3}
-.polaroid:nth-child(3){transform:rotate(3deg) translate(-8px,-10px);z-index:2}
-.polaroid:nth-child(4){transform:rotate(9deg) translate(-24px,12px);z-index:4}
-.polaroid:hover{transform:rotate(0deg) translateY(-16px) scale(1.08) !important;z-index:6;box-shadow:10px 14px 0 rgba(25,47,106,.24)}
+    /* Game collection */
+    #games, #how-to-play { scroll-margin-top: 1.5rem; }
+    .collection { border-top: 1px solid var(--green); padding-block: 1.75rem clamp(3.5rem, 6vw, 5.5rem); }
+    .collection-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1.35rem; }
+    .section-title { font-size: clamp(2.6rem, 4.1vw, 3.65rem); line-height: 1.05; letter-spacing: -.035em; }
+    .count { display: flex; align-items: center; gap: .55rem; color: var(--muted); }
+    .count .icon { width: 1.15rem; height: 1.15rem; }
+    .game-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.85rem, 1.6vw, 1.5rem); }
+    .game { display: flex; flex-direction: column; border: 1px solid var(--rule); border-radius: .7rem; background: var(--card); overflow: clip; transition: border-color .2s, box-shadow .2s; }
+    .game:hover, .game:focus-within { border-color: var(--control-line); box-shadow: 0 5px 14px #26372b0d; }
+    .art-link { display: block; overflow: hidden; border-bottom: 1px solid var(--rule); }
+    .art-link:focus-visible { outline-offset: -4px; }
+    .game-cover { width: 100%; height: auto; transition: transform .3s; }
+    .art-link:hover .game-cover { transform: scale(1.035); }
+    .game-body { padding: 1.05rem clamp(.85rem, 1.4vw, 1.3rem) 0; flex: 1; display: flex; flex-direction: column; }
+    .genre { display: flex; align-items: center; gap: .47rem; font-size: .64rem; color: var(--muted); }
+    .genre::before { content: ""; width: .45rem; height: .45rem; border-radius: 50%; background: var(--accent); }
+    .drawing { --accent: #d39313; }
+    .bluffing { --accent: #d24e38; }
+    .wordplay { --accent: #427f80; }
+    .auction { --accent: #965936; }
+    .game h3 { font-size: clamp(2rem, 2.65vw, 2.65rem); line-height: 1.05; letter-spacing: -.03em; margin-block: .45rem .48rem; }
+    .game p { font-size: .88rem; line-height: 1.55; color: var(--muted); }
+    .game-foot { display: flex; align-items: center; justify-content: space-between; gap: .5rem; border-top: 1px solid var(--rule); margin-top: 1rem; padding-block: .1rem; }
+    .game-body > p { flex: 1; }
+    .play, .text-button { min-height: 43px; display: inline-flex; align-items: center; gap: .4rem; font-size: .8rem; }
+    .play { font-weight: 650; }
+    .play:hover { color: var(--red); }
+    .text-button { border: 0; background: transparent; padding: 0; color: var(--muted); }
+    .guide { background: var(--guide); border-block: 1px solid var(--rule); padding-block: clamp(2.3rem, 4vw, 3.5rem); }
+    .guide-inner { display: grid; grid-template-columns: 1fr 3fr; align-items: start; gap: 2rem; }
+    .guide h2 { font-size: clamp(2.4rem, 3.3vw, 3rem); }
+    .steps { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .steps li { border-left: 1px solid var(--guide-line); padding-left: 1.25rem; }
+    .steps h3 { font-size: 1.6rem; letter-spacing: -.02em; line-height: 1.1; margin-bottom: .5rem; }
+    .steps p { color: var(--muted); font-size: .85rem; line-height: 1.6; }
+    .footer { display: flex; justify-content: space-between; align-items: baseline; gap: .8rem; padding-block: 1.55rem; font-size: .78rem; color: var(--muted); }
+    .footer a { color: var(--green); }
+    .footer p a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #9ca89d; }
+    .footer > a { display: inline-flex; align-items: center; gap: .45rem; }
 
-/* v2 Editorial Spreads */
-.spreads{display:grid;gap:2.2rem;padding-bottom:clamp(3.5rem,7vw,5.5rem)}
-.spread{
-  background:var(--cream);
-  border:2px solid var(--cobalt);
-  display:grid;grid-template-columns:1fr;
-  overflow:hidden;
-  opacity:0;transform:translateY(22px);
-  transition:opacity .55s ease,transform .55s cubic-bezier(.2,.9,.3,1);
-}
-.spread.vis{opacity:1;transform:none}
-@media(min-width:820px){
-  .spread{grid-template-columns:300px 1fr}
-  .spread:nth-child(even){grid-template-columns:1fr 300px}
-  .spread:nth-child(even) .spread-art{order:2}
-}
-.spread-art{
-  padding:1.4rem;
-  display:flex;align-items:center;justify-content:center;
-  border-bottom:2px solid var(--cobalt);
-}
-@media(min-width:820px){
-  .spread-art{border-bottom:0;border-right:2px solid var(--cobalt)}
-  .spread:nth-child(even) .spread-art{border-right:0;border-left:2px solid var(--cobalt)}
-}
-.spread:nth-child(1) .spread-art{background:#F5D97E}
-.spread:nth-child(2) .spread-art{background:#E89E8E}
-.spread:nth-child(3) .spread-art{background:#BAC4DA}
-.spread:nth-child(4) .spread-art{background:#E8A94F}
-.spread-art img{
-  width:min(100%,230px);aspect-ratio:1/1;object-fit:cover;display:block;
-  border:2px solid var(--cobalt);
-  transition:transform .38s cubic-bezier(.2,1.15,.35,1);
-}
-.spread:hover .spread-art img{transform:rotate(-2.5deg) scale(1.04)}
-.spread-body{
-  padding:clamp(1.5rem,3.5vw,2.6rem);
-  display:flex;flex-direction:column;justify-content:space-between;gap:1.25rem;
-}
-.spread-top{
-  display:flex;align-items:center;justify-content:space-between;gap:1rem;
-  font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:var(--cobalt-soft);
-}
-.spread-body h2{
-  font-family:var(--serif);font-weight:400;
-  font-size:clamp(2.3rem,4.5vw,3.4rem);
-  line-height:.95;margin-top:.35rem;
-}
-.quote{
-  font-family:var(--serif);font-style:italic;
-  font-size:1.28rem;line-height:1.3;color:var(--vermilion);
-  border-left:3px solid var(--cobalt);padding-left:.95rem;
-}
-.summary{color:var(--cobalt-soft);max-width:52ch}
-.spread-foot{
-  display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
-  padding-top:1rem;border-top:1px dashed rgba(25,47,106,.3);
-}
-.specs{font-size:.78rem;font-weight:700}
+    /* The random picker and game previews share the same game sheet. */
+    dialog { color: var(--green); background: var(--card); border: 1px solid var(--control-line); border-radius: 1rem; padding: 0; width: min(450px, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); box-shadow: 0 24px 90px #10261d33; }
+    dialog::backdrop { background: var(--backdrop); }
+    body:has(dialog[open]) { overflow: hidden; }
+    .dialog-inner { padding: clamp(1.3rem, 4vw, 2rem); }
+    .dialog-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+    .dialog-top .label { color: var(--red); }
+    .close { display: grid; place-items: center; border: 1px solid var(--rule); border-radius: 50%; width: 38px; height: 38px; background: transparent; }
+    .close:hover { background: var(--hover); }
+    .dialog-game { display: flex; align-items: center; gap: 1rem; }
+    .dialog-game img { width: min(30%, 114px); height: auto; border-radius: .55rem; border: 1px solid var(--rule); }
+    .dialog-game h2 { font-size: 2.65rem; line-height: 1.05; letter-spacing: -.035em; }
+    .dialog-content { margin-block: 1.25rem; font-size: .93rem; line-height: 1.55; color: var(--muted); }
+    .specs { margin-bottom: .65rem; font-weight: 600; font-size: .78rem; color: var(--green); }
+    .modes { display: flex; flex-wrap: wrap; gap: .4rem; margin-block: .8rem; }
+    .modes button, .quote-next { padding: .45rem .65rem; font-size: .77rem; border: 1px solid var(--rule); border-radius: .35rem; color: var(--green); background: transparent; }
+    .modes button[aria-pressed="true"] { color: var(--card); background: var(--green); border-color: var(--green); }
+    .host-line { border-left: 2px solid var(--red); margin: 1rem 0 .65rem; padding-left: .75rem; font: italic 1.5rem/1.2 var(--serif); color: var(--green); }
+    .dialog-actions { padding-top: 1rem; border-top: 1px solid var(--rule); }
 
-html[data-view="v2"] footer{
-  border-top:2px solid var(--cobalt);
-  background:var(--cream);
-  padding-block:1.5rem;
-}
-html[data-view="v2"] .foot-inner{
-  display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
-  font-size:.82rem;color:var(--cobalt-soft);
-}
-html[data-view="v2"] .flinks{display:flex;gap:1.15rem;flex-wrap:wrap}
-html[data-view="v2"] footer a{color:var(--cobalt);font-weight:700;text-decoration:underline;text-underline-offset:4px}
-
-/* ================================================================
-   VIEW 2 — v5 Bauhaus Modular Mosaic (Sky & Biscuit)
-   ================================================================ */
-html[data-view="v5"]{
-  --bg:#D4E0E7;
-  --cream:#EDE4D3;
-  --ink:#171A1F;
-  --muted:#474F59;
-  --butter:#F4CA4B;
-  --coral:#EC6A54;
-  --mint:#53B89E;
-  --line:2px solid var(--ink);
-}
-html[data-view="v5"] body{
-  background:var(--bg);
-  color:var(--ink);
-  font-family:var(--sans);
-  line-height:1.5;
-}
-html[data-view="v5"] ::selection{background:var(--butter);color:var(--ink)}
-html[data-view="v5"] :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-
-html[data-view="v5"] header{
-  padding-block:1.25rem;
-  display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
-}
-html[data-view="v5"] .brand{
-  font-family:var(--bau);font-size:1.05rem;letter-spacing:-.02em;text-transform:uppercase;color:var(--ink);
-}
-html[data-view="v5"] .nav-actions{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
-html[data-view="v5"] .nav-btn{
-  font-family:var(--sans);font-weight:700;font-size:.86rem;padding:.45rem .95rem;
-  border:var(--line);background:var(--cream);color:var(--ink);
-  transition:background-color .15s ease,color .15s ease;
-}
-html[data-view="v5"] .nav-btn:hover{background:var(--ink);color:var(--cream)}
-
-/* v5 Mosaic */
-main{flex:1}
-.mosaic{
-  display:grid;grid-template-columns:1fr;gap:1rem;
-  padding-bottom:clamp(3rem,6vw,4.5rem);
-}
-@media(min-width:860px){
-  .mosaic{grid-template-columns:repeat(12,1fr);gap:1rem}
-}
-.tile{
-  border:var(--line);
-  background:var(--cream);
-  overflow:hidden;
-  opacity:0;transform:translateY(16px);
-  transition:opacity .48s ease,transform .48s cubic-bezier(.2,.9,.3,1);
-}
-.tile.vis{opacity:1;transform:none}
-
-.t-hero{
-  background:var(--butter);
-  padding:clamp(1.6rem,4vw,2.8rem);
-  display:flex;flex-direction:column;justify-content:space-between;gap:1.2rem;
-}
-.t-hero h1{
-  font-family:var(--bau);
-  font-size:clamp(2.8rem,6.5vw,5.2rem);
-  line-height:.9;letter-spacing:-.03em;text-transform:uppercase;
-}
-.t-hero p{font-size:1.02rem;font-weight:500;max-width:40ch}
-
-.t-dice{
-  background:var(--coral);
-  padding:1.6rem;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;text-align:center;
-}
-.die-btn{
-  width:96px;height:96px;border-radius:20px;border:var(--line);background:var(--cream);
-  display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);
-  padding:18px;gap:6px;place-items:center;
-  transition:transform .42s cubic-bezier(.2,1.3,.4,1),background-color .2s ease;
-}
-.die-btn:hover{transform:rotate(12deg) scale(1.06);background:var(--butter)}
-.die-btn.rolling{transform:rotate(360deg) scale(.92)}
-.pip{width:11px;height:11px;border-radius:50%;background:var(--ink);opacity:0}
-.pip.on{opacity:1}
-.dice-out{font-weight:700;font-size:.95rem}
-.dice-out a{text-decoration:underline;text-underline-offset:4px}
-
-.t-pp{display:grid;grid-template-columns:1fr}
-@media(min-width:720px){.t-pp{grid-template-columns:280px 1fr}}
-.pp-visual{
-  background:var(--butter);padding:1.4rem;
-  display:flex;align-items:center;justify-content:center;
-  border-bottom:var(--line);
-}
-@media(min-width:720px){.pp-visual{border-bottom:0;border-right:var(--line)}}
-.pp-visual img{
-  width:min(100%,215px);aspect-ratio:1/1;object-fit:cover;display:block;
-  border-radius:50%;border:var(--line);
-  transition:transform .38s cubic-bezier(.2,1.2,.35,1);
-}
-.t-pp:hover .pp-visual img{transform:rotate(-6deg) scale(1.05)}
-.pp-body{padding:clamp(1.4rem,3vw,2.2rem);display:flex;flex-direction:column;gap:1rem}
-.mod-label{font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
-.pp-body h2,.bfl-body h2,.zb-body h2,.ad-body h2{
-  font-family:var(--bau);font-size:clamp(1.75rem,3vw,2.35rem);line-height:1;text-transform:uppercase;
-}
-.mode-tabs{display:flex;flex-wrap:wrap;gap:.4rem}
-.mtab{
-  font-size:.76rem;font-weight:700;padding:.32rem .7rem;border:1.5px solid var(--ink);
-  background:transparent;color:var(--ink);
-  transition:background-color .15s ease,color .15s ease;
-}
-.mtab.on,.mtab:hover{background:var(--ink);color:var(--cream)}
-.mode-note{font-size:.92rem;color:var(--muted);min-height:2.7em}
-
-.t-bfl,.t-zb,.t-ad{display:flex;flex-direction:column}
-.bfl-top{
-  background:var(--coral);padding:1.35rem;border-bottom:var(--line);
-  display:flex;align-items:center;justify-content:center;
-}
-.zb-top{
-  background:var(--mint);padding:1.35rem;border-bottom:var(--line);
-  display:flex;align-items:center;justify-content:center;
-}
-.bfl-top img,.zb-top img{
-  width:180px;aspect-ratio:1/1;object-fit:cover;display:block;border:var(--line);
-  transition:transform .36s ease;
-}
-.t-bfl:hover .bfl-top img{transform:scale(1.06) rotate(2deg)}
-.t-zb:hover .zb-top img{transform:scale(1.06) rotate(-2deg)}
-.ad-top{
-  background:var(--butter);padding:1.35rem;border-bottom:var(--line);
-  display:flex;align-items:center;justify-content:center;
-}
-.ad-top img{
-  width:180px;aspect-ratio:1/1;object-fit:cover;display:block;border:var(--line);
-  transition:transform .36s ease;
-}
-.t-ad:hover .ad-top img{transform:scale(1.06) rotate(2deg)}
-.bfl-body,.zb-body,.ad-body{flex:1;padding:1.45rem;display:flex;flex-direction:column;gap:.85rem}
-.bfl-body p,.zb-body p,.ad-body p{font-size:.94rem;color:var(--muted)}
-
-.quip-box{
-  background:var(--bg);border:1.5px solid var(--ink);padding:.68rem .85rem;
-  font-size:.84rem;display:flex;align-items:center;justify-content:space-between;gap:.6rem;
-}
-.quip-next{
-  font-size:.72rem;font-weight:700;text-transform:uppercase;padding:.24rem .55rem;
-  border:1.5px solid var(--ink);background:var(--butter);color:var(--ink);flex-shrink:0;
-  transition:background-color .15s ease,color .15s ease;
-}
-.quip-next:hover{background:var(--ink);color:var(--cream)}
-
-a.go-bar{
-  margin-top:auto;
-  display:flex;align-items:center;justify-content:space-between;gap:.75rem;
-  padding:.78rem 1rem;border:var(--line);background:var(--ink);color:var(--cream);
-  font-family:var(--bau);font-size:.9rem;text-transform:uppercase;letter-spacing:.02em;
-  transition:background-color .16s ease,color .16s ease;
-}
-a.go-bar:hover{background:var(--butter);color:var(--ink)}
-
-@media(min-width:860px){
-  .t-hero{grid-column:1/9}
-  .t-dice{grid-column:9/13}
-  .t-pp{grid-column:1/13}
-  .t-bfl{grid-column:1/7}
-  .t-zb{grid-column:7/13}
-  .t-ad{grid-column:1/13}
-}
-
-html[data-view="v5"] footer{
-  border-top:var(--line);
-  background:var(--cream);
-  padding-block:1.35rem;
-}
-html[data-view="v5"] .foot-inner{
-  display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
-  font-size:.86rem;color:var(--muted);
-}
-html[data-view="v5"] .flinks{display:flex;gap:1.1rem;flex-wrap:wrap}
-html[data-view="v5"] footer a{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:4px}
-
-@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none !important;transition:none !important}
-  .spread,.tile{opacity:1;transform:none}
-}
-</style>
+    @media (max-width: 1050px) {
+      .game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.35rem; }
+      .game-body { padding: 1.2rem 1.25rem 0; }
+      .guide-inner { grid-template-columns: 1fr; gap: 1.5rem; }
+    }
+    @media (min-width: 701px) and (max-width: 850px) {
+      .masthead-inner, .masthead-tools, .main-nav { gap: .75rem; }
+    }
+    @media (max-width: 700px) {
+      .wrap { width: calc(100% - 2.5rem); }
+      .masthead-inner { min-height: 64px; grid-template-columns: 1fr auto; gap: .5rem; }
+      .wordmark { font-size: 1.8rem; }
+      .main-nav { display: none; }
+      .portfolio { font-size: .8rem; }
+      .cover { grid-template-columns: 1fr; padding-block: 2.2rem 1.85rem; gap: 1.65rem; }
+      h1 { font-size: clamp(4.7rem, 13vw, 6.4rem); }
+      .cover-art { width: min(100%, 420px); justify-self: center; }
+      .collection { padding-top: 1.4rem; }
+      .collection-heading { margin-bottom: 1rem; }
+      .steps { gap: 1rem; }
+      .steps li { padding-left: .8rem; }
+    }
+    @media (max-width: 540px) {
+      .masthead-tools { gap: .35rem; }
+      .wordmark { font-size: 1.55rem; gap: .55rem; }
+      .brand-die { width: 25px; height: 25px; }
+      .portfolio { padding-inline: .6rem; gap: .35rem; }
+      .table-switch { font-size: .75rem; }
+      .game-grid, .steps { grid-template-columns: 1fr; }
+      .game-body { padding: 1.1rem 1.15rem 0; }
+      .game h3 { font-size: 2.35rem; }
+      .steps { gap: 1.25rem; }
+      .footer { flex-wrap: wrap; }
+    }
+    @media (max-width: 375px) {
+      .switch-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .table-switch { min-width: 44px; }
+    }
+    @media (max-width: 430px) {
+      .masthead-inner { width: calc(100% - 1.5rem); gap: .35rem; }
+      .table-switch { padding-inline: .25rem; gap: .4rem; }
+      .portfolio { padding-inline: .5rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      :root { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
 </head>
-<body>
+<body id="top">
+  <a class="skip" href="#games">Skip to the games</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <!-- Map the original green and vermilion print to sage and copper on the felt. -->
+      <filter id="moonlit-ink" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="
+           .12 0 -.88 0 .76
+          -.39 0 -.47 0 .86
+          -.43 0 -.31 0 .74
+             0 0    0 1   0"/>
+      </filter>
+    </defs>
+    <symbol id="sun-pip" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="moon-pip" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M16 2a9 9 0 1 0 5 14.6A9.2 9.2 0 0 1 16 2Z M20 2l.9 2.5L23 5.4l-2.1.9L20 9l-.9-2.7-2.1-.9 2.1-.9Z"/></symbol>
+    <symbol id="arrow-up-right" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="arrow-down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+    <symbol id="arrow-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+    <symbol id="dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3.5"/><path d="M7.5 7.5h.01m9 0h.01M12 12h.01m-4.51 4.5h.01m9 0h.01" stroke-width="2.8"/></symbol>
+    <symbol id="cards" viewBox="0 0 24 24"><rect x="9" y="5" width="12" height="16" rx="2"/><path d="M6.5 3.5 4 3.9a2 2 0 0 0-1.6 2.3l2.3 12.3"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
 
-<header class="wrap">
-  <a class="brand" href="#top">Aayush Budhathoki</a>
-  <div class="nav-actions">
-    <a class="nav-btn" href="https://aayushbudhathoki.com.np">Portfolio &#8599;</a>
-  </div>
-</header>
-
-<main id="top" class="wrap">
-  <!-- VIEW 1: v2 Risograph Print Zine -->
-  <div class="view-v2">
-    <section class="cover" aria-labelledby="title-v2">
-      <div>
-        <span class="issue">Edition 04 &mdash; Party Games</span>
-        <h1 id="title-v2">Games for the <em>living</em> room.</h1>
-        <p class="cover-copy">Four browser party games made for phones around the same table. Share one 4-letter code and start arguing.</p>
-        <a class="ink-btn" href="#games-light">Read the issue &darr;</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="wordmark" href="#top"><span class="brand-die" aria-hidden="true"></span>Party Games</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#games">The collection</a>
+        <a href="#how-to-play">How to play</a>
+      </nav>
+      <div class="masthead-tools">
+        <button class="table-switch" id="after-hours" type="button" aria-pressed="false" hidden>
+          <span class="light-card" aria-hidden="true">
+            <span class="card-face sun-face"><svg class="icon"><use href="#sun-pip"/></svg></span>
+            <span class="card-face moon-face"><svg class="icon"><use href="#moon-pip"/></svg></span>
+          </span>
+          <span class="switch-label">After hours</span>
+        </button>
+        <a class="portfolio" href="https://aayushbudhathoki.com.np">Portfolio <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
       </div>
+    </div>
+  </header>
 
-      <div class="prints" aria-label="Game mascots">
-        <a class="polaroid" href="https://prompt-party-nu.vercel.app"><img src="prompt-party-icon.png" alt=""><span>Prompt Party</span></a>
-        <a class="polaroid" href="https://big-fat-lie-wine.vercel.app"><img src="big-fat-lie-icon.png" alt=""><span>Big Fat Lie</span></a>
-        <a class="polaroid" href="https://zingerbread.vercel.app"><img src="zingerbread-icon.png" alt=""><span>Zingerbread</span></a>
-        <a class="polaroid" href="https://auction-draft-aayush-chettris-projects.vercel.app"><img src="auction-draft-icon.png" alt=""><span>Auction Draft</span></a>
+  <main>
+    <section class="wrap cover" aria-labelledby="headline">
+      <div class="cover-copy">
+        <p class="eyebrow label">Browser party games</p>
+        <h1 id="headline">Game night, <em>anyone?</em></h1>
+        <p class="intro">Four free games for friends around the same table. Share a four-letter code and play right on your phones.</p>
+        <div class="cover-actions">
+          <a class="button primary" href="#games">Explore games <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
+          <button class="button with-js" id="roll" type="button" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#dice"/></svg>Roll the dice</button>
+        </div>
+      </div>
+      <img class="cover-art" src="artwork/tabletop.webp" alt="" width="1248" height="832" fetchpriority="high">
+    </section>
+
+    <section class="wrap collection" id="games" aria-labelledby="collection-title">
+      <div class="collection-heading">
+        <h2 class="section-title" id="collection-title">The collection</h2>
+        <span class="count label"><svg class="icon" aria-hidden="true"><use href="#cards"/></svg>4 games</span>
+      </div>
+      <div class="game-grid">
+        <article class="game drawing" id="prompt-party">
+          <a class="art-link" href="https://prompt-party-nu.vercel.app" tabindex="-1" aria-label="Play Prompt Party">
+            <img class="game-cover" src="artwork/prompt-party.webp" alt="" width="960" height="640">
+          </a>
+          <div class="game-body">
+            <span class="genre label">AI drawing</span>
+            <h3>Prompt Party</h3>
+            <p>Write a ridiculous prompt, let AI draw it, then guess which friend wrote it.</p>
+            <div class="game-foot">
+              <a class="play" href="https://prompt-party-nu.vercel.app" aria-label="Play Prompt Party">Play game <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+              <button class="text-button with-js" type="button" aria-label="Prompt Party details" aria-haspopup="dialog">Details</button>
+            </div>
+          </div>
+        </article>
+        <article class="game bluffing" id="big-fat-lie">
+          <a class="art-link" href="https://big-fat-lie-wine.vercel.app" tabindex="-1" aria-label="Play Big Fat Lie">
+            <img class="game-cover" src="artwork/big-fat-lie.webp" alt="" width="960" height="640">
+          </a>
+          <div class="game-body">
+            <span class="genre label">Bluffing &amp; trivia</span>
+            <h3>Big Fat Lie</h3>
+            <p>Make up a convincing answer to a strange trivia question and fool your friends.</p>
+            <div class="game-foot">
+              <a class="play" href="https://big-fat-lie-wine.vercel.app" aria-label="Play Big Fat Lie">Play game <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+              <button class="text-button with-js" type="button" aria-label="Big Fat Lie details" aria-haspopup="dialog">Details</button>
+            </div>
+          </div>
+        </article>
+        <article class="game wordplay" id="zingerbread">
+          <a class="art-link" href="https://zingerbread.vercel.app" tabindex="-1" aria-label="Play Zingerbread">
+            <img class="game-cover" src="artwork/zingerbread.webp" alt="" width="960" height="640">
+          </a>
+          <div class="game-body">
+            <span class="genre label">Comedy duel</span>
+            <h3>Zingerbread</h3>
+            <p>Trade quick-fire quips and vote for the answer that makes the room laugh.</p>
+            <div class="game-foot">
+              <a class="play" href="https://zingerbread.vercel.app" aria-label="Play Zingerbread">Play game <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+              <button class="text-button with-js" type="button" aria-label="Zingerbread details" aria-haspopup="dialog">Details</button>
+            </div>
+          </div>
+        </article>
+        <article class="game auction" id="auction-draft">
+          <a class="art-link" href="https://auction-draft-aayush-chettris-projects.vercel.app" tabindex="-1" aria-label="Play Auction Draft">
+            <img class="game-cover" src="artwork/auction-draft.webp" alt="" width="960" height="640">
+          </a>
+          <div class="game-body">
+            <span class="genre label">Live bidding</span>
+            <h3>Auction Draft</h3>
+            <p>Outbid your friends for a dream lineup, then let the AI judge pick the winner.</p>
+            <div class="game-foot">
+              <a class="play" href="https://auction-draft-aayush-chettris-projects.vercel.app" aria-label="Play Auction Draft">Play game <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+              <button class="text-button with-js" type="button" aria-label="Auction Draft details" aria-haspopup="dialog">Details</button>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section class="spreads" id="games-light" aria-label="Game spreads">
-      <article class="spread">
-        <div class="spread-art"><img src="prompt-party-icon.png" alt=""></div>
-        <div class="spread-body">
-          <div>
-            <div class="spread-top"><span>No. 01</span><span>5 Modes &middot; AI-Drawn</span></div>
-            <h2>Prompt Party</h2>
-          </div>
-          <p class="quote">&ldquo;Write something ridiculous, watch the AI draw it, then guess who's to blame.&rdquo;</p>
-          <p class="summary">Play Guess Who, Sabotage, Draw Bad, The Impostor, and Guest Star inside a single room with zero setup.</p>
-          <div class="spread-foot">
-            <span class="specs">Same-room party &middot; Free in browser</span>
-            <a class="ink-btn" href="https://prompt-party-nu.vercel.app">Play Prompt Party &#8599;</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="spread">
-        <div class="spread-art"><img src="big-fat-lie-icon.png" alt=""></div>
-        <div class="spread-body">
-          <div>
-            <div class="spread-top"><span>No. 02</span><span>145 Questions &middot; 12 Categories</span></div>
-            <h2>Big Fat Lie</h2>
-          </div>
-          <p class="quote">&ldquo;You don't need to know the truth — you just need a better lie.&rdquo;</p>
-          <p class="summary">Everyone invents a fake answer to a weird trivia question. Spot the real one, fool the room, and take the points.</p>
-          <div class="spread-foot">
-            <span class="specs">2+ players &middot; 6 rounds</span>
-            <a class="ink-btn" href="https://big-fat-lie-wine.vercel.app">Play Big Fat Lie &#8599;</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="spread">
-        <div class="spread-art"><img src="zingerbread-icon.png" alt=""></div>
-        <div class="spread-body">
-          <div>
-            <div class="spread-top"><span>No. 03</span><span>142 Prompts &middot; Schmitty Host</span></div>
-            <h2>Zingerbread</h2>
-          </div>
-          <p class="quote">&ldquo;No right answers, only funny ones — vote Left or Right on the better quip.&rdquo;</p>
-          <p class="summary">Write quick answers to oddball prompts on your phone, duel head-to-head, and survive The Last Lash or Thriplash finale.</p>
-          <div class="spread-foot">
-            <span class="specs">3&ndash;8 players &middot; Head-to-head</span>
-            <a class="ink-btn" href="https://zingerbread.vercel.app">Play Zingerbread &#8599;</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="spread">
-        <div class="spread-art"><img src="auction-draft-icon.png" alt=""></div>
-        <div class="spread-body">
-          <div>
-            <div class="spread-top"><span>No. 04</span><span>Live Bidding &middot; AI Judge</span></div>
-            <h2>Auction Draft</h2>
-          </div>
-          <p class="quote">&ldquo;Bid high, bluff higher — when the gavel falls, the lot is yours.&rdquo;</p>
-          <p class="summary">Draft your dream lineup one lot at a time. Outbid the room for Avengers, football stars, movie icons and more, then let the AI Judge crown the best collection.</p>
-          <div class="spread-foot">
-            <span class="specs">2+ players &middot; Live bidding</span>
-            <a class="ink-btn" href="https://auction-draft-aayush-chettris-projects.vercel.app">Play Auction Draft &#8599;</a>
-          </div>
-        </div>
-      </article>
+    <section class="guide" id="how-to-play" aria-labelledby="guide-title">
+      <div class="wrap guide-inner">
+        <h2 class="section-title" id="guide-title">How to play</h2>
+        <ol class="steps">
+          <li><h3>Pick a game</h3><p>Choose a game from the collection and open a room in your browser.</p></li>
+          <li><h3>Share the code</h3><p>Give your friends the four-letter room code so they can join on their phones.</p></li>
+          <li><h3>Play together</h3><p>Once everyone is in, start the first round and follow the prompts.</p></li>
+        </ol>
+      </div>
     </section>
-  </div>
+  </main>
 
-  <!-- VIEW 2: v5 Bauhaus Modular Mosaic -->
-  <div class="view-v5">
-    <div class="mosaic">
-      <section class="tile t-hero vis" aria-labelledby="title-v5">
-        <span class="mod-label">Browser Party Games</span>
-        <h1 id="title-v5">Party<br>Games</h1>
-        <p>Grab people in the same room, pick a block below, share the 4-letter code, and play right on your phones.</p>
-      </section>
+  <footer class="wrap footer">
+    <p>Made by <a href="https://aayushbudhathoki.com.np">Aayush Budhathoki</a> &amp; <a href="https://aaryandhakal.com.np">Aaryan Dhakal</a></p>
+    <a href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#arrow-up"/></svg></a>
+  </footer>
 
-      <aside class="tile t-dice vis" aria-label="Random game roller">
-        <button type="button" class="die-btn" id="dieBtn" aria-label="Roll to pick a random game"></button>
-        <div class="dice-out" id="dieOut">Tap the die to pick a game</div>
-      </aside>
-
-      <article class="tile t-pp" data-reveal>
-        <div class="pp-visual"><img src="prompt-party-icon.png" alt=""></div>
-        <div class="pp-body">
-          <span class="mod-label">01 &middot; AI-Drawn Party &middot; 5 Modes</span>
-          <h2>Prompt Party</h2>
-          <div class="mode-tabs" role="tablist" aria-label="Prompt Party modes">
-            <button type="button" class="mtab on" data-m="0">Guess Who</button>
-            <button type="button" class="mtab" data-m="1">Sabotage</button>
-            <button type="button" class="mtab" data-m="2">Draw Bad</button>
-            <button type="button" class="mtab" data-m="3">Impostor</button>
-            <button type="button" class="mtab" data-m="4">Guest Star</button>
-          </div>
-          <p class="mode-note" id="modeNote">Write a weird prompt, AI illustrates all of them, and the room guesses who wrote what.</p>
-          <a class="go-bar" href="https://prompt-party-nu.vercel.app"><span>Play Prompt Party</span><span>&#8599;</span></a>
-        </div>
-      </article>
-
-      <article class="tile t-bfl" data-reveal>
-        <div class="bfl-top"><img src="big-fat-lie-icon.png" alt=""></div>
-        <div class="bfl-body">
-          <span class="mod-label">02 &middot; 145 Questions &middot; 2+ Players</span>
-          <h2>Big Fat Lie</h2>
-          <p>Write a fake answer to a strange trivia prompt, spot the real truth among the lies, and collect points for fooling the room.</p>
-          <a class="go-bar" href="https://big-fat-lie-wine.vercel.app"><span>Play Big Fat Lie</span><span>&#8599;</span></a>
-        </div>
-      </article>
-
-      <article class="tile t-zb" data-reveal>
-        <div class="zb-top"><img src="zingerbread-icon.png" alt=""></div>
-        <div class="zb-body">
-          <span class="mod-label">03 &middot; 142 Prompts &middot; 3&ndash;8 Players</span>
-          <h2>Zingerbread</h2>
-          <p>No right answers, only funny ones. Write quick quips on your phone and battle head-to-head while the room votes.</p>
-          <div class="quip-box">
-            <span id="schmittyLine">&ldquo;Schmitty here. Get weird, vote honest, no mercy.&rdquo;</span>
-            <button type="button" class="quip-next" id="quipBtn">Next</button>
-          </div>
-          <a class="go-bar" href="https://zingerbread.vercel.app"><span>Play Zingerbread</span><span>&#8599;</span></a>
-        </div>
-      </article>
-
-      <article class="tile t-ad" data-reveal>
-        <div class="ad-top"><img src="auction-draft-icon.png" alt=""></div>
-        <div class="ad-body">
-          <span class="mod-label">04 &middot; Live Bidding &middot; AI Judge</span>
-          <h2>Auction Draft</h2>
-          <p>Bid on Avengers, football stars, movie icons and more. Build the best lineup lot by lot, and let the AI Judge crown the winner.</p>
-          <a class="go-bar" href="https://auction-draft-aayush-chettris-projects.vercel.app"><span>Play Auction Draft</span><span>&#8599;</span></a>
-        </div>
-      </article>
+  <dialog id="game-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-top">
+        <span class="label" id="dialog-label">Game details</span>
+        <form method="dialog"><button class="close" aria-label="Close game details" autofocus><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button></form>
+      </div>
+      <div class="dialog-game">
+        <img id="dialog-art" alt="" width="114" height="76">
+        <h2 id="dialog-title" aria-live="polite"></h2>
+      </div>
+      <div class="dialog-content" id="dialog-content"></div>
+      <div class="dialog-actions">
+        <a class="button primary" id="dialog-play">Play game <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+        <button class="button" id="reroll" type="button"><svg class="icon" aria-hidden="true"><use href="#dice"/></svg>Roll again</button>
+      </div>
     </div>
-  </div>
-</main>
+  </dialog>
 
-<footer>
-  <div class="wrap foot-inner">
-    <span>Made by <a href="https://aayushbudhathoki.com.np">Aayush Budhathoki</a> &amp; <a href="https://aaryandhakal.com.np">Aaryan Dhakal</a></span>
-    <div class="flinks">
-      <a href="https://aayushbudhathoki.com.np">aayushbudhathoki.com.np &#8599;</a>
-      <a href="https://aaryandhakal.com.np">aaryandhakal.com.np &#8599;</a>
+  <template id="prompt-party-info">
+    <p class="specs">5 modes · AI-drawn party game</p>
+    <div class="modes" role="group" aria-label="Prompt Party modes">
+      <button type="button" aria-pressed="true" data-note="Write a weird prompt, have AI illustrate it, and guess who wrote what.">Guess Who</button>
+      <button type="button" aria-pressed="false" data-note="Everyone tries to ruin the prompt on purpose. Bluff your way out when the art drops.">Sabotage</button>
+      <button type="button" aria-pressed="false" data-note="Write the worst possible description so the AI produces glorious nonsense.">Draw Bad</button>
+      <button type="button" aria-pressed="false" data-note="One player gets a slightly different prompt and has to blend in with the room.">Impostor</button>
+      <button type="button" aria-pressed="false" data-note="Draft a celebrity lookalike prompt from the bank and guide guesses with close hints.">Guest Star</button>
     </div>
-  </div>
-</footer>
+    <p class="mode-note" aria-live="polite">Write a weird prompt, have AI illustrate it, and guess who wrote what.</p>
+  </template>
+  <template id="big-fat-lie-info">
+    <p class="specs">2+ players · 6 rounds</p>
+    <p>Bluff your way through 145 questions across 12 categories. Everyone submits a fake answer, then votes for the one they think is true. Score points for spotting the truth and for every friend who picks your lie.</p>
+  </template>
+  <template id="zingerbread-info">
+    <p class="specs">3–8 players · 142 prompts</p>
+    <p>Schmitty hosts a head-to-head comedy duel. Write answers to oddball prompts, win the room’s vote, and face The Last Lash or Thriplash finale.</p>
+    <p class="host-line" aria-live="polite">“Schmitty here. Get weird, vote honest, no mercy.”</p>
+    <button type="button" class="quote-next">Next quip</button>
+  </template>
+  <template id="auction-draft-info">
+    <p class="specs">2+ players · Live bidding</p>
+    <p>Bid on Avengers, football stars, movie icons and more. When the gavel falls, the lot is yours. After the last bid, the AI judge crowns the best collection.</p>
+  </template>
 
-<script>
-(function(){
-  var root = document.documentElement;
-  var revealTargets = Array.prototype.slice.call(document.querySelectorAll('.spread, [data-reveal]'));
+  <script>
+    const games = Array.from(document.querySelectorAll('.game'));
+    const dialog = document.getElementById('game-dialog');
+    const content = document.getElementById('dialog-content');
+    const reroll = document.getElementById('reroll');
+    const quips = [
+      '“Schmitty here. Get weird, vote honest, no mercy.”',
+      '“QUIPLASH! A clean sweep! Somebody frame that answer.”',
+      '“JINX! Same exact brain cell, zero points for either of you.”',
+      '“Final round. One prompt, one vote each, massive points.”'
+    ];
+    let activeGame;
+    let quipIndex = 0;
 
-  function syncReveal(){
-    revealTargets.forEach(function(el){
-      if (el.offsetParent === null) return;
-      var rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.95) el.classList.add('vis');
+    function showGame(game, randomPick) {
+      activeGame = game;
+      quipIndex = 0;
+      const title = game.querySelector('h3').textContent;
+      document.getElementById('dialog-title').textContent = title;
+      document.getElementById('dialog-label').textContent = randomPick ? 'Your random pick' : 'Game details';
+      document.getElementById('dialog-art').src = game.querySelector('img').src;
+      const play = document.getElementById('dialog-play');
+      play.href = game.querySelector('.play').href;
+      play.setAttribute('aria-label', 'Play ' + title);
+      const template = document.getElementById(game.id + '-info');
+      content.replaceChildren(template.content.cloneNode(true));
+      reroll.hidden = !randomPick;
+      if (!dialog.open) dialog.showModal();
+    }
+
+    function pickGame() {
+      const choices = dialog.open ? games.filter(game => game !== activeGame) : games;
+      showGame(choices[Math.floor(Math.random() * choices.length)], true);
+    }
+
+    games.forEach(game => {
+      game.querySelector('.text-button').addEventListener('click', () => showGame(game, false));
     });
-  }
+    document.getElementById('roll').addEventListener('click', pickGame);
+    reroll.addEventListener('click', pickGame);
 
-  root.dataset.view = 'v5';
-  requestAnimationFrame(syncReveal);
-
-  /* v5 Dark Mode Interactive 3x3 Dice Roller */
-  var faces = { 1:[4], 2:[2,6], 3:[2,4,6], 4:[0,2,6,8], 5:[0,2,4,6,8], 6:[0,2,3,5,6,8] };
-  var picks = [
-    { name: 'Prompt Party', url: 'https://prompt-party-nu.vercel.app' },
-    { name: 'Big Fat Lie', url: 'https://big-fat-lie-wine.vercel.app' },
-    { name: 'Zingerbread', url: 'https://zingerbread.vercel.app' },
-    { name: 'Auction Draft', url: 'https://auction-draft-aayush-chettris-projects.vercel.app' }
-  ];
-  var dieBtn = document.getElementById('dieBtn'), dieOut = document.getElementById('dieOut');
-  for (var i = 0; i < 9; i++){ var s = document.createElement('span'); s.className = 'pip'; dieBtn.appendChild(s); }
-  function setFace(n){
-    var pips = dieBtn.children;
-    for (var j = 0; j < 9; j++) pips[j].classList.toggle('on', faces[n].indexOf(j) >= 0);
-  }
-  setFace(5);
-  dieBtn.addEventListener('click', function(){
-    dieBtn.classList.add('rolling');
-    setTimeout(function(){ dieBtn.classList.remove('rolling'); }, 420);
-    var roll = 1 + Math.floor(Math.random() * 6);
-    setFace(roll);
-    var g = picks[(roll - 1) % 4];
-    dieOut.innerHTML = 'Rolled ' + roll + ': <a href="' + g.url + '">Play ' + g.name + ' &rarr;</a>';
-  });
-
-  /* v5 Prompt Party Mode Tabs */
-  var notes = [
-    'Write a weird prompt, AI illustrates all of them, and the room guesses who wrote what.',
-    'Everyone tries to ruin the prompt on purpose — bluff your way out when the art drops.',
-    'Write the worst possible description so the AI produces glorious nonsense.',
-    'One player gets a slightly different prompt and has to blend in with the room.',
-    'Draft a celebrity lookalike prompt from the bank and guide guesses with close hints.'
-  ];
-  var noteEl = document.getElementById('modeNote');
-  var mtabs = Array.prototype.slice.call(document.querySelectorAll('.mtab'));
-  mtabs.forEach(function(b){
-    b.addEventListener('click', function(){
-      mtabs.forEach(function(x){ x.classList.remove('on'); });
-      b.classList.add('on');
-      noteEl.textContent = notes[Number(b.dataset.m)];
+    content.addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      if (button.hasAttribute('data-note')) {
+        content.querySelector('[aria-pressed="true"]').setAttribute('aria-pressed', 'false');
+        button.setAttribute('aria-pressed', 'true');
+        content.querySelector('.mode-note').textContent = button.dataset.note;
+      }
+      if (button.classList.contains('quote-next')) {
+        quipIndex = (quipIndex + 1) % quips.length;
+        content.querySelector('.host-line').textContent = quips[quipIndex];
+      }
     });
-  });
-
-  /* v5 Schmitty Quote Cycler */
-  var lines = [
-    '"Schmitty here. Get weird, vote honest, no mercy."',
-    '"QUIPLASH! A clean sweep! Somebody frame that answer."',
-    '"JINX! Same exact brain cell, zero points for either of you."',
-    '"Final round. One prompt, one vote each, massive points."'
-  ];
-  var li = 0, sEl = document.getElementById('schmittyLine'), qBtn = document.getElementById('quipBtn');
-  if (qBtn) qBtn.addEventListener('click', function(){ li = (li + 1) % lines.length; sEl.textContent = lines[li]; });
-
-  /* Scroll reveal across both modes */
-  if ('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(es){
-      es.forEach(function(e){ if (e.isIntersecting) e.target.classList.add('vis'); });
-    }, { threshold: .1 });
-    revealTargets.forEach(function(el){ io.observe(el); });
-  } else {
-    revealTargets.forEach(function(el){ el.classList.add('vis'); });
-  }
-})();
-</script>
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+    if (typeof dialog.showModal === 'function') document.documentElement.classList.add('interactive');
+  </script>
 </body>
 </html>
