@@ -44,7 +44,7 @@
     })();
   </script>
   <title>Party Games · Aayush Budhathoki &amp; Aaryan Dhakal</title>
-  <meta name="description" content="Four free browser party games for friends around the same table. Pick a game, share the room code, and play on your phones.">
+  <meta name="description" content="Four free browser party games for friends around the same table, plus the apps built by Aayush Budhathoki. Pick a game, share the room code, and play on your phones.">
   <link rel="preload" href="fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
   <style>
@@ -159,7 +159,7 @@
     /* Game collection */
     #games, #how-to-play { scroll-margin-top: 1.5rem; }
     .collection { border-top: 1px solid var(--green); padding-block: 1.75rem clamp(3.5rem, 6vw, 5.5rem); }
-    .collection-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1.35rem; }
+    .collection-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1.35rem; }
     .section-title { font-size: clamp(2.6rem, 4.1vw, 3.65rem); line-height: 1.05; letter-spacing: -.035em; }
     .count { display: flex; align-items: center; gap: .55rem; color: var(--muted); }
     .count .icon { width: 1.15rem; height: 1.15rem; }
@@ -214,6 +214,18 @@
     .modes { display: flex; flex-wrap: wrap; gap: .4rem; margin-block: .8rem; }
     .modes button, .quote-next { padding: .45rem .65rem; font-size: .77rem; border: 1px solid var(--rule); border-radius: .35rem; color: var(--green); background: transparent; }
     .modes button[aria-pressed="true"] { color: var(--card); background: var(--green); border-color: var(--green); }
+    .view-toggle { display: inline-flex; gap: .35rem; padding: .3rem; border: 1px solid var(--rule); border-radius: 100px; background: var(--card); }
+    .view-toggle button { padding: .42rem 1rem; font-size: .8rem; font-weight: 600; border: 0; border-radius: 100px; color: var(--muted); background: transparent; }
+    .view-toggle button[aria-pressed="true"] { color: var(--card); background: var(--green); }
+    .view-toggle button:hover { color: var(--green); }
+    .view-toggle button[aria-pressed="true"]:hover { color: var(--card); }
+    .chat { --accent: #5b7fa6; }
+    .career { --accent: #2f6b4f; }
+    .booking { --accent: #b3541e; }
+    .city { --accent: #7a5c2e; }
+    .polls { --accent: #965936; }
+    .fashion { --accent: #ad3e2d; }
+    .app .game-body { padding-top: 1.15rem; }
     .host-line { border-left: 2px solid var(--red); margin: 1rem 0 .65rem; padding-left: .75rem; font: italic 1.5rem/1.2 var(--serif); color: var(--green); }
     .dialog-actions { padding-top: 1rem; border-top: 1px solid var(--rule); }
 
@@ -294,6 +306,7 @@
       <a class="wordmark" href="#top"><span class="brand-die" aria-hidden="true"></span>Party Games</a>
       <nav class="main-nav" aria-label="Main navigation">
         <a href="#games">The collection</a>
+        <a href="#games" data-view-link="apps">Apps</a>
         <a href="#how-to-play">How to play</a>
       </nav>
       <div class="masthead-tools">
@@ -326,9 +339,13 @@
     <section class="wrap collection" id="games" aria-labelledby="collection-title">
       <div class="collection-heading">
         <h2 class="section-title" id="collection-title">The collection</h2>
-        <span class="count label"><svg class="icon" aria-hidden="true"><use href="#cards"/></svg>4 games</span>
+        <div class="view-toggle" role="group" aria-label="Choose what to browse">
+          <button type="button" data-view="games" aria-pressed="true">Games</button>
+          <button type="button" data-view="apps" aria-pressed="false">Apps</button>
+        </div>
+        <span class="count label" id="collection-count"><svg class="icon" aria-hidden="true"><use href="#cards"/></svg><span id="collection-count-text">4 games</span></span>
       </div>
-      <div class="game-grid">
+      <div class="game-grid" id="games-grid">
         <article class="game drawing" id="prompt-party">
           <a class="art-link" href="https://prompt-party-nu.vercel.app" tabindex="-1" aria-label="Play Prompt Party">
             <img class="game-cover" src="artwork/prompt-party.webp" alt="" width="960" height="640">
@@ -382,6 +399,68 @@
             <div class="game-foot">
               <a class="play" href="https://auction-draft-aayush-chettris-projects.vercel.app" aria-label="Play Auction Draft">Play game <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
               <button class="text-button with-js" type="button" aria-label="Auction Draft details" aria-haspopup="dialog">Details</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="game-grid" id="apps-grid" hidden>
+        <article class="game app chat" id="wave">
+          <div class="game-body">
+            <span class="genre label">Chat</span>
+            <h3>Wave</h3>
+            <p>A real-time chat app. Message friends and keep the conversation going.</p>
+            <div class="game-foot">
+              <a class="play" href="https://wave-five-pi.vercel.app" aria-label="Open Wave">Open app <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <article class="game app career" id="prime-cv">
+          <div class="game-body">
+            <span class="genre label">Career</span>
+            <h3>Prime CV</h3>
+            <p>Build your CV with ease.</p>
+            <div class="game-foot">
+              <a class="play" href="https://primecv.aayushbudhathoki.com.np" aria-label="Open Prime CV">Open app <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <article class="game app booking" id="book-your-seat">
+          <div class="game-body">
+            <span class="genre label">Booking</span>
+            <h3>Book Your Seat</h3>
+            <p>Book movie tickets online with ease. Pick the latest movies, choose your seats, and enjoy the show.</p>
+            <div class="game-foot">
+              <a class="play" href="https://book-your-seat.aayushbudhathoki.com.np" aria-label="Open Book Your Seat">Open app <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <article class="game app city" id="streetahari">
+          <div class="game-body">
+            <span class="genre label">City guide</span>
+            <h3>Streetahari</h3>
+            <p>Itahari, alive, in your browser.</p>
+            <div class="game-foot">
+              <a class="play" href="https://streetahari.vercel.app" aria-label="Open Streetahari">Open app <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <article class="game app polls" id="choice-hub">
+          <div class="game-body">
+            <span class="genre label">Polls</span>
+            <h3>Choice Hub</h3>
+            <p>Generate and share polls with ease.</p>
+            <div class="game-foot">
+              <a class="play" href="https://choicehub.vercel.app" aria-label="Open Choice Hub">Open app <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <article class="game app fashion" id="spyde">
+          <div class="game-body">
+            <span class="genre label">Fashion</span>
+            <h3>Spyde</h3>
+            <p>Spi-dverse — a destination for premium clothing and fashion.</p>
+            <div class="game-foot">
+              <a class="play" href="https://spyde.vercel.app" aria-label="Open Spyde">Open app <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
             </div>
           </div>
         </article>
@@ -505,6 +584,29 @@
     });
     dialog.addEventListener('click', event => {
       if (event.target === dialog) dialog.close();
+    });
+
+    // Games / Apps switcher
+    const viewButtons = document.querySelectorAll('[data-view]');
+    const gamesGrid = document.getElementById('games-grid');
+    const appsGrid = document.getElementById('apps-grid');
+    const collectionTitle = document.getElementById('collection-title');
+    const collectionCountText = document.getElementById('collection-count-text');
+    const guideSection = document.getElementById('how-to-play');
+    const rollButton = document.getElementById('roll');
+    function setView(view) {
+      const showApps = view === 'apps';
+      viewButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === view)));
+      gamesGrid.hidden = showApps;
+      appsGrid.hidden = !showApps;
+      collectionTitle.textContent = showApps ? 'The apps' : 'The collection';
+      collectionCountText.textContent = showApps ? '6 apps' : '4 games';
+      guideSection.hidden = showApps;
+      if (rollButton) rollButton.hidden = showApps;
+    }
+    viewButtons.forEach(button => button.addEventListener('click', () => setView(button.dataset.view)));
+    document.querySelectorAll('[data-view-link]').forEach(link => {
+      link.addEventListener('click', () => setView(link.dataset.viewLink));
     });
     if (typeof dialog.showModal === 'function') document.documentElement.classList.add('interactive');
   </script>
