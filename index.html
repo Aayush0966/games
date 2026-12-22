@@ -129,6 +129,17 @@
       .shot:hover img { transform: none; }
     }
   </style>
+  <script>
+    (function () {
+      var site = { "lowkeybuilds.dev": "3c143117bc286e4facbd97298", "games.lowkeybuilds.dev": "7f439f5aaf05645cc57b103fb" }[location.hostname];
+      if (!site) return;
+      var tracker = document.createElement("script");
+      tracker.defer = true;
+      tracker.src = "https://apogee.lowkeybuilds.dev/tracker.js";
+      tracker.dataset.site = site;
+      document.head.appendChild(tracker);
+    })();
+  </script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
