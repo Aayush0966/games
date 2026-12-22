@@ -3,543 +3,203 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f8f6ef">
-  <script>
-    (() => {
-      const key = 'party-games.table-lighting';
-      const device = matchMedia('(prefers-color-scheme: dark)');
-      let preference;
-      let switchButton;
-      try { preference = localStorage.getItem(key); } catch {}
-
-      function lightTheTable() {
-        const night = preference === 'night' || (preference !== 'day' && device.matches);
-        document.documentElement.dataset.lighting = night ? 'night' : 'day';
-        document.querySelector('meta[name="theme-color"]').content = night ? '#15221e' : '#f8f6ef';
-        if (switchButton) {
-          switchButton.setAttribute('aria-pressed', String(night));
-          switchButton.title = night ? 'Switch to daylight' : 'Switch to after hours';
-        }
-      }
-
-      lightTheTable();
-      device.addEventListener('change', lightTheTable);
-      window.addEventListener('storage', event => {
-        if (event.key === key || event.key === null) {
-          preference = event.newValue;
-          lightTheTable();
-        }
-      });
-      document.addEventListener('DOMContentLoaded', () => {
-        switchButton = document.getElementById('after-hours');
-        lightTheTable();
-        switchButton.addEventListener('click', () => {
-          preference = document.documentElement.dataset.lighting === 'night' ? 'day' : 'night';
-          lightTheTable();
-          try { localStorage.setItem(key, preference); } catch {}
-        });
-        switchButton.hidden = false;
-      });
-    })();
-  </script>
-  <title>My Works · Aayush Budhathoki</title>
-  <meta name="description" content="Selected apps, web projects, and browser party games by Aayush Budhathoki and collaborators.">
-  <link rel="preload" href="fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <title>Lowkey Builds · Aayush Budhathoki</title>
+  <meta name="description" content="Browser party games, web apps, and tools by Aayush Budhathoki.">
+  <meta name="theme-color" content="#3c5968">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lowkeybuilds.dev/">
+  <meta property="og:title" content="Lowkey Builds">
+  <meta property="og:description" content="Browser party games, web apps, and tools by Aayush Budhathoki.">
+  <meta property="og:image" content="https://lowkeybuilds.dev/artwork/social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Boxed games and apps stacked in sunlight from a tall window">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/albert-sans.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    @font-face {
-      font-family: "Instrument Serif";
-      src: url("fonts/instrument-serif-regular.woff2") format("woff2");
-      font-weight: 400;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: "Instrument Serif";
-      src: url("fonts/instrument-serif-italic.woff2") format("woff2");
-      font-weight: 400;
-      font-style: italic;
-      font-display: swap;
-    }
+    @font-face { font-family: Fraunces; src: url("fonts/fraunces.woff2") format("woff2"); font-weight: 350 400; font-display: swap; }
+    @font-face { font-family: Fraunces; src: url("fonts/fraunces-italic.woff2") format("woff2"); font-weight: 350 400; font-style: italic; font-display: swap; }
+    @font-face { font-family: "Albert Sans"; src: url("fonts/albert-sans.woff2") format("woff2"); font-weight: 400 600; font-display: swap; }
 
     :root {
-      color-scheme: light dark;
-      --paper: light-dark(#f8f6ef, #15221e);
-      --card: light-dark(#fdfbf6, #202f29);
-      --green: light-dark(#193c32, #f0e8ce);
-      --red: light-dark(#ad3e2d, #f3a080);
-      --muted: light-dark(#535c54, #bec8b9);
-      --rule: light-dark(#cccac0, #435249);
-      --control-line: light-dark(#a4ada1, #758579);
-      --hover: light-dark(#eaece2, #31433a);
-      --primary-ink: light-dark(#fffdf4, #17251e);
-      --primary-hover: light-dark(#285442, #fff2d7);
-      --guide: light-dark(#e9ece3, #1c2c25);
-      --guide-line: light-dark(#bdc7b9, #495a4e);
-      --backdrop: light-dark(rgb(19 37 29 / 43%), rgb(5 14 9 / 72%));
-      --print-blend: multiply;
-      --print-filter: none;
-      --serif: "Instrument Serif", Georgia, serif;
-      --sans: "Inter", "Helvetica Neue", Arial, sans-serif;
-      --mono: ui-monospace, "Courier New", monospace;
-      color: var(--green);
-      background: var(--paper);
-      font-family: var(--sans);
-      -webkit-font-smoothing: antialiased;
-      scroll-behavior: smooth;
+      --paper: #f5f2ea;
+      --cream: #fdf8ec;
+      --ink: #12242c;
+      --muted: #3d4f57;
+      --shade: #3c5968;
+      --mist: #d9e2e4;
+      --yellow: #f3b63c;
+      --red: #b3261a;
+      --gutter: clamp(20px, 4.5vw, 64px);
+      --display: Fraunces, Georgia, serif;
     }
-    :root[data-lighting="day"] { color-scheme: light; }
-    :root[data-lighting="night"] { color-scheme: dark; }
-    :root[data-lighting="night"] .cover-art { --print-blend: screen; --print-filter: url(#moonlit-ink); }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-lighting]) .cover-art { --print-blend: screen; --print-filter: url(#moonlit-ink); }
-    }
+
     *, *::before, *::after { box-sizing: border-box; }
-    body, h1, h2, h3, h4, p, ol { margin: 0; }
-    body { line-height: 1.5; }
-    button, a { -webkit-tap-highlight-color: transparent; }
-    button { color: inherit; cursor: pointer; font: inherit; }
-    a { color: inherit; text-decoration: none; }
-    button, input { font-family: inherit; }
-    img { display: block; max-width: 100%; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 "Albert Sans", "Helvetica Neue", Arial, sans-serif; }
+    h1, h2, h3, p, ol { margin: 0; }
+    h1, h2, h3 { font-family: var(--display); font-weight: 350; text-wrap: balance; }
+    img { display: block; width: 100%; height: auto; }
+    a { color: inherit; text-underline-offset: 6px; }
+    a:hover { color: var(--red); }
     :focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
-    ::selection { color: var(--card); background: var(--red); }
-    [hidden] { display: none !important; }
-    .wrap { width: min(1216px, 88%); margin-inline: auto; }
-    .icon { width: 1.05em; height: 1.05em; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; flex: none; }
-    .symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
-    .skip { position: absolute; z-index: 5; top: .75rem; left: .75rem; padding: .65rem 1rem; background: var(--card); transform: translateY(-180%); }
+
+    .wrap { max-width: 1440px; margin: 0 auto; padding: 0 var(--gutter); }
+    .title { font-size: clamp(54px, 6.6vw, 98px); line-height: .92; letter-spacing: -.045em; }
+    .button { display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; transition: background-color .2s; }
+    .button:hover { background: #27444f; color: #fff; }
+    .skip { position: absolute; z-index: 1; top: 8px; left: 8px; padding: 12px 20px; background: var(--cream); transform: translateY(-80px); }
     .skip:focus { transform: none; }
-    .label { font: 600 .69rem/1.35 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
-    .with-js { display: none !important; }
-    .interactive .with-js { display: inline-flex !important; }
 
-    /* Masthead */
-    .masthead { border-bottom: 1px solid var(--rule); }
-    .masthead-inner { min-height: 76px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 2rem; }
-    .wordmark { justify-self: start; display: inline-flex; align-items: center; gap: .8rem; font: 400 2.05rem/1 var(--serif); letter-spacing: -.035em; white-space: nowrap; }
-    .brand-mark { width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid currentColor; border-radius: 50%; color: var(--red); font: italic 1.2rem/1 var(--serif); }
-    .main-nav { display: flex; align-items: center; gap: 2.1rem; }
-    .main-nav a, .portfolio { font-size: .85rem; font-weight: 550; }
-    .main-nav a { padding-block: .55rem; }
-    .main-nav a[aria-current="true"] { color: var(--red); text-decoration: underline; text-underline-offset: 4px; }
-    .main-nav a:hover, .footer a:hover, .text-button:hover { color: var(--red); text-decoration: underline; text-underline-offset: 4px; }
-    .masthead-tools { justify-self: end; display: flex; align-items: center; gap: 1rem; }
-    .portfolio { display: inline-flex; gap: .55rem; align-items: center; padding: .48rem .95rem; border: 1px solid var(--control-line); border-radius: 100px; }
-    .portfolio:hover { border-color: var(--green); background: var(--hover); }
-    .table-switch { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 44px; padding: .3rem .45rem; border: 0; border-radius: .4rem; background: transparent; white-space: nowrap; font-size: .82rem; font-weight: 550; }
-    .table-switch:hover { background: var(--hover); }
-    .light-card { position: relative; width: 19px; height: 25px; transform-style: preserve-3d; transform: perspective(140px) rotate(-10deg); transition: transform .45s ease; }
-    .table-switch[aria-pressed="true"] .light-card { transform: perspective(140px) rotate(8deg) rotateY(180deg); }
-    .card-face { position: absolute; inset: 0; display: grid; place-items: center; border: 1px solid currentColor; border-radius: 3px; backface-visibility: hidden; }
-    .card-face::before, .card-face::after { content: ""; position: absolute; width: 2px; height: 2px; background: currentColor; transform: rotate(45deg); }
-    .card-face::before { top: 2px; left: 2px; }
-    .card-face::after { bottom: 2px; right: 2px; }
-    .card-face .icon { width: 13px; height: 13px; }
-    .sun-face { color: #97442b; background: #fff4dd; }
-    .moon-face { color: #efe1b5; background: #293c38; transform: rotateY(180deg); }
+    .hero { position: relative; display: flex; flex-direction: column; min-height: max(700px, 56.25vw); background: var(--shade); color: var(--cream); }
+    .hero :focus-visible { outline-color: var(--yellow); }
+    .scene { position: absolute; inset: 0; }
+    .scene img { height: 100%; object-fit: cover; }
+    .bar { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px; padding: 22px var(--gutter); }
+    .bar a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 500; }
+    .bar > a { font-weight: 600; }
+    .bar > a:hover { color: var(--yellow); }
+    .bar nav { display: flex; padding: 4px; border-radius: 999px; background: var(--cream); color: var(--ink); }
+    .bar nav a { padding: 0 18px; border-radius: 999px; }
+    .intro { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 28px; padding: clamp(28px, 7vw, 108px) var(--gutter) 36px; }
+    .intro h1 { margin-left: -.04em; font-size: clamp(76px, 9vw, 176px); line-height: .86; letter-spacing: -.05em; }
+    .intro p { max-width: 330px; font-size: 19px; line-height: 1.5; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .actions .button { background: var(--yellow); color: var(--ink); }
+    .actions .button:hover { background: #ffc957; }
+    .actions .plain, .actions .plain:hover { padding: 0 22px; background: none; color: var(--cream); text-decoration: underline; }
 
-    /* Cover */
-    .cover { display: grid; grid-template-columns: 1fr 1.02fr; align-items: center; column-gap: 3%; padding-block: clamp(2.8rem, 4.5vw, 4.7rem); }
-    .cover-copy { position: relative; }
-    .eyebrow { display: flex; align-items: center; gap: .65rem; color: var(--red); }
-    .eyebrow::before { content: ""; width: 1.6rem; height: 1px; background: currentColor; }
-    h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; }
-    h1 { margin-block: 1.1rem 1.2rem; font-size: clamp(4.75rem, 8.1vw, 7.65rem); line-height: .89; letter-spacing: -.043em; }
-    h1 em { display: block; margin-top: .075em; font-weight: 400; color: var(--red); }
-    .intro { color: var(--muted); max-width: 47ch; font-size: clamp(.98rem, 1.22vw, 1.08rem); line-height: 1.6; }
-    .cover-actions, .dialog-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; }
-    .cover-actions { margin-top: 1.5rem; }
-    .button { display: inline-flex; align-items: center; justify-content: center; gap: .68rem; border-radius: .46rem; border: 1px solid var(--control-line); background: transparent; padding: .7rem 1.05rem; min-height: 44px; font-size: .86rem; line-height: 1.4; font-weight: 600; transition: background-color .18s, border-color .18s, transform .18s; }
-    .button:hover { border-color: var(--green); background: var(--hover); transform: translateY(-1px); }
-    .button.primary { background: var(--green); color: var(--primary-ink); border-color: var(--green); }
-    .button.primary:hover { background: var(--primary-hover); }
-    .cover-art { width: 100%; height: auto; mix-blend-mode: var(--print-blend); filter: var(--print-filter); }
+    .shot { display: block; overflow: hidden; background: #6d8791; }
+    .shot img { aspect-ratio: 1; object-fit: cover; transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
+    .shot:hover img { transform: scale(1.04); }
 
-    /* Game collection */
-    #games, #how-to-play, #apps { scroll-margin-top: 1.5rem; }
-    .collection { border-top: 1px solid var(--green); padding-block: 1.75rem clamp(3.5rem, 6vw, 5.5rem); }
-    .collection-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1.35rem; }
-    .section-title { font-size: clamp(2.6rem, 4.1vw, 3.65rem); line-height: 1.05; letter-spacing: -.035em; }
-    .collection-heading .intro { margin-top: .55rem; }
-    .game-credit { margin-top: .65rem; color: var(--muted); font-size: .82rem; }
-    .game-credit a { text-decoration: underline; text-underline-offset: .2em; }
-    .game-credit a:hover { color: var(--red); }
-    .collection-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
-    .game-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.85rem, 1.6vw, 1.5rem); }
-    .game { display: flex; flex-direction: column; border: 1px solid var(--rule); border-radius: .7rem; background: var(--card); overflow: clip; transition: border-color .2s, box-shadow .2s; }
-    .game:hover, .game:focus-within { border-color: var(--control-line); box-shadow: 0 5px 14px #26372b0d; }
-    .art-link { display: block; overflow: hidden; border-bottom: 1px solid var(--rule); }
-    .art-link:focus-visible { outline-offset: -4px; }
-    .game-cover { width: 100%; height: auto; transition: transform .3s; }
-    .art-link:hover .game-cover { transform: scale(1.035); }
-    .game-body { padding: 1.05rem clamp(.85rem, 1.4vw, 1.3rem) 0; flex: 1; display: flex; flex-direction: column; }
-    .genre { display: flex; align-items: center; gap: .47rem; font-size: .64rem; color: var(--muted); }
-    .genre::before { content: ""; width: .45rem; height: .45rem; border-radius: 50%; background: var(--accent); }
-    .drawing { --accent: #d39313; }
-    .bluffing { --accent: #d24e38; }
-    .wordplay { --accent: #427f80; }
-    .auction { --accent: #965936; }
-    .game h3 { font-size: clamp(2rem, 2.65vw, 2.65rem); line-height: 1.05; letter-spacing: -.03em; margin-block: .45rem .48rem; }
-    .game p { font-size: .88rem; line-height: 1.55; color: var(--muted); }
-    .game-foot { display: flex; align-items: center; justify-content: space-between; gap: .5rem; border-top: 1px solid var(--rule); margin-top: 1rem; padding-block: .1rem; }
-    .game-body > p { flex: 1; }
-    .play, .text-button { min-height: 43px; display: inline-flex; align-items: center; gap: .4rem; font-size: .8rem; }
-    .play { font-weight: 650; }
-    .play:hover { color: var(--red); }
-    .text-button { border: 0; background: transparent; padding: 0; color: var(--muted); }
-    .guide { background: var(--guide); border-block: 1px solid var(--rule); padding-block: clamp(2.3rem, 4vw, 3.5rem); }
-    .guide-inner { display: grid; grid-template-columns: 1fr 3fr; align-items: start; gap: 2rem; }
-    .guide h2 { font-size: clamp(2.4rem, 3.3vw, 3rem); }
-    .steps { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
-    .steps li { border-left: 1px solid var(--guide-line); padding-left: 1.25rem; }
-    .steps h3 { font-size: 1.6rem; letter-spacing: -.02em; line-height: 1.1; margin-bottom: .5rem; }
-    .steps p { color: var(--muted); font-size: .85rem; line-height: 1.6; }
+    .games { padding-block: 120px; }
+    .games-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 64px; }
+    .games-head i { color: var(--red); }
+    .games-head p { max-width: 430px; color: var(--muted); }
+    .game { display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; gap: 32px clamp(40px, 7vw, 104px); margin-top: 72px; }
+    .game .shot img { aspect-ratio: 5 / 4; }
+    .game:nth-child(odd) .shot { order: 1; }
+    .game:nth-child(odd) { grid-template-columns: 1fr 1.35fr; }
+    .game h3 { font-size: clamp(48px, 5vw, 74px); line-height: .95; letter-spacing: -.04em; }
+    .game p { max-width: 390px; margin: 20px 0 26px; font-size: 19px; color: var(--muted); }
 
-    /* Project gallery */
-    .apps {
-      --app-surface: light-dark(#fffdf8, #23322f);
-      --app-ground: light-dark(#edeef0, #1a2527);
-      --app-line: light-dark(#c9cfd2, #4a5c5d);
-      --app-accent: light-dark(#355276, #b6cdf1);
-      background: var(--app-ground);
-      border-bottom: 1px solid var(--app-line);
-      padding-block: clamp(3rem, 6vw, 5.7rem);
+    .guide { background: var(--yellow); }
+    .guide .wrap { display: grid; grid-template-columns: 1fr 2.6fr; gap: 32px clamp(40px, 7vw, 104px); padding-block: 84px 88px; }
+    .guide h2 { font-size: clamp(46px, 4.8vw, 70px); line-height: .95; letter-spacing: -.04em; }
+    .guide ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 44px; padding: 0; list-style: none; }
+    .guide h3 { margin-bottom: 6px; font: 600 20px/1.4 "Albert Sans", "Helvetica Neue", Arial, sans-serif; }
+
+    .apps { background: var(--mist); }
+    .apps .wrap { padding-block: 120px 130px; }
+    .app-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 72px 32px; margin-top: 64px; }
+    .app h3 { margin-top: 24px; font-weight: 400; font-size: 32px; line-height: 1.05; letter-spacing: -.03em; }
+    .app h3 i { font-size: 19px; letter-spacing: 0; color: #9c2015; }
+    .app p { max-width: 370px; margin: 10px 0 8px; color: #34464e; }
+    .links { display: flex; gap: 24px; }
+    .links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+
+    .foot { background: var(--ink); color: #e8eef0; }
+    .foot :focus-visible { outline-color: var(--yellow); }
+    .foot .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px; padding-block: 32px; }
+    .foot a { display: inline-flex; align-items: center; min-height: 44px; }
+    .foot a:hover { color: var(--yellow); }
+    .foot p { font-size: 15px; color: #b4c2c7; }
+
+    @media (max-width: 1100px) {
+      .hero { min-height: 0; }
+      .scene { position: relative; order: 1; }
+      .scene img { height: auto; }
     }
-    .apps-heading { margin-bottom: clamp(1.4rem, 3vw, 2.25rem); }
-    .apps-heading .section-title { font-size: clamp(3rem, 6vw, 5rem); }
-    .app-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); }
-    .app-card { grid-column: span 2; display: flex; flex-direction: column; min-width: 0; background: var(--app-surface); border: 1px solid var(--app-line); border-radius: .85rem; overflow: clip; transition: box-shadow .2s, border-color .2s; }
-    .app-card:hover, .app-card:focus-within { border-color: var(--app-accent); box-shadow: 0 8px 22px rgb(24 40 49 / 12%); }
-    .app-feature { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
-    .app-ongoing { grid-column: span 3; }
-    .app-preview { position: relative; display: grid; place-items: center; aspect-ratio: 1.8; padding: .85rem; background: var(--preview-backdrop, #26243a); border-bottom: 1px solid var(--app-line); overflow: hidden; }
-    .app-preview img { width: 100%; height: auto; border-radius: .35rem; box-shadow: 0 10px 28px #10162a45; }
-    .app-preview.full-bleed { padding: 0; }
-    .app-preview.full-bleed img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; box-shadow: none; }
-    .app-feature .app-preview { border-bottom: 0; border-right: 1px solid var(--app-line); }
-    .cinema-preview { --preview-backdrop: #522924; }
-    .cv-preview { --preview-backdrop: #e4d3c2; }
-    .travel-preview { --preview-backdrop: #cadbe2; }
-    .preview-caption { position: absolute; bottom: .65rem; right: .65rem; padding: .28rem .54rem; border-radius: .26rem; background: #161424; color: #f5eeff; font-size: .69rem; }
-    .app-body { display: flex; flex-direction: column; flex: 1; gap: .65rem; padding: clamp(1rem, 2vw, 1.55rem); }
-    .app-feature .app-body { justify-content: center; padding: clamp(1.4rem, 3.8vw, 3.35rem); }
-    .app-body .label { color: var(--app-accent); }
-    .app-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; }
-    .app-status { display: inline-flex; align-items: center; gap: .38rem; padding: .18rem .55rem; border: 1px solid var(--app-line); border-radius: 2rem; color: var(--green); font-size: .72rem; font-weight: 600; }
-    .app-status::before { content: ""; width: .38rem; height: .38rem; border-radius: 50%; background: var(--app-accent); }
-    .app-body h3 { font: 650 clamp(1.24rem, 1.8vw, 1.62rem)/1.12 var(--sans); letter-spacing: -.045em; }
-    .app-feature h3 { font-size: clamp(2rem, 3.5vw, 3.3rem); }
-    .app-body p { color: var(--muted); font-size: .88rem; line-height: 1.6; }
-    .app-feature .app-body p:not(.label) { font-size: 1rem; }
-    .app-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem 1rem; margin-top: auto; padding-top: .45rem; }
-    .app-feature .app-actions { margin-top: 0; }
-    .app-actions a { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: .45rem .75rem; border: 1px solid var(--app-line); border-radius: .45rem; color: var(--app-accent); font-size: .82rem; font-weight: 650; }
-    .app-actions a:hover { border-color: var(--app-accent); background: var(--app-ground); }
-
-    .footer { display: flex; justify-content: space-between; align-items: baseline; gap: .8rem; padding-block: 1.55rem; font-size: .78rem; color: var(--muted); }
-    .footer a { color: var(--green); }
-    .footer p a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #9ca89d; }
-    .footer > a { display: inline-flex; align-items: center; gap: .45rem; }
-
-    /* The random picker and game previews share the same game sheet. */
-    dialog { color: var(--green); background: var(--card); border: 1px solid var(--control-line); border-radius: 1rem; padding: 0; width: min(450px, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); box-shadow: 0 24px 90px #10261d33; }
-    dialog::backdrop { background: var(--backdrop); }
-    body:has(dialog[open]) { overflow: hidden; }
-    .dialog-inner { padding: clamp(1.3rem, 4vw, 2rem); }
-    .dialog-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
-    .dialog-top .label { color: var(--red); }
-    .close { display: grid; place-items: center; border: 1px solid var(--rule); border-radius: 50%; width: 38px; height: 38px; background: transparent; }
-    .close:hover { background: var(--hover); }
-    .dialog-game { display: flex; align-items: center; gap: 1rem; }
-    .dialog-game img { width: min(30%, 114px); height: auto; border-radius: .55rem; border: 1px solid var(--rule); }
-    .dialog-game h2 { font-size: 2.65rem; line-height: 1.05; letter-spacing: -.035em; }
-    .dialog-content { margin-block: 1.25rem; font-size: .93rem; line-height: 1.55; color: var(--muted); }
-    .specs { margin-bottom: .65rem; font-weight: 600; font-size: .78rem; color: var(--green); }
-    .modes { display: flex; flex-wrap: wrap; gap: .4rem; margin-block: .8rem; }
-    .modes button, .quote-next { padding: .45rem .65rem; font-size: .77rem; border: 1px solid var(--rule); border-radius: .35rem; color: var(--green); background: transparent; }
-    .modes button[aria-pressed="true"] { color: var(--card); background: var(--green); border-color: var(--green); }
-    .host-line { border-left: 2px solid var(--red); margin: 1rem 0 .65rem; padding-left: .75rem; font: italic 1.5rem/1.2 var(--serif); color: var(--green); }
-    .dialog-actions { padding-top: 1rem; border-top: 1px solid var(--rule); }
-
-    @media (max-width: 1050px) {
-      .game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.35rem; }
-      .game-body { padding: 1.2rem 1.25rem 0; }
-      .guide-inner { grid-template-columns: 1fr; gap: 1.5rem; }
+    @media (max-width: 960px) {
+      .guide .wrap { grid-template-columns: 1fr; }
+      .app-grid { grid-template-columns: repeat(2, 1fr); gap: 56px 24px; }
     }
-    @media (min-width: 701px) and (max-width: 850px) {
-      .masthead-inner, .masthead-tools, .main-nav { gap: .75rem; }
-    }
-    @media (max-width: 700px) {
-      .wrap { width: calc(100% - 2.5rem); }
-      .masthead-inner { min-height: 64px; grid-template-columns: 1fr auto; gap: .1rem .5rem; padding-top: .45rem; }
-      .wordmark { font-size: 1.8rem; }
-      .main-nav { grid-column: 1 / -1; grid-row: 2; gap: 1.5rem; }
-      .main-nav a { display: flex; align-items: center; min-height: 44px; }
-      .portfolio { font-size: .8rem; }
-      .cover { grid-template-columns: 1fr; padding-block: 2.2rem 1.85rem; gap: 1.65rem; }
-      h1 { font-size: clamp(4.7rem, 13vw, 6.4rem); }
-      .cover-art { width: min(100%, 420px); justify-self: center; }
-      .collection { padding-top: 1.4rem; }
-      .collection-heading { margin-bottom: 1rem; }
-      .app-card { grid-column: span 3; }
-      .app-feature, .app-card:last-child { grid-column: 1 / -1; }
-      .app-feature { grid-template-columns: minmax(0, 1fr); }
-      .app-feature .app-preview { border-right: 0; border-bottom: 1px solid var(--app-line); }
-      .steps { gap: 1rem; }
-      .steps li { padding-left: .8rem; }
-    }
-    @media (max-width: 540px) {
-      .masthead-tools { gap: .35rem; }
-      .wordmark { font-size: 1.55rem; gap: .55rem; }
-      .brand-mark { width: 25px; height: 25px; }
-      .portfolio { padding-inline: .6rem; gap: .35rem; }
-      .table-switch { font-size: .75rem; }
-      .game-grid, .steps, .app-grid { grid-template-columns: 1fr; }
-      .app-card { grid-column: 1 / -1; }
-      .collection-heading { align-items: start; flex-direction: column; }
-      .game-body { padding: 1.1rem 1.15rem 0; }
-      .game h3 { font-size: 2.35rem; }
-      .steps { gap: 1.25rem; }
-      .footer { flex-wrap: wrap; }
-    }
-    @media (max-width: 375px) {
-      .switch-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-      .table-switch { min-width: 44px; }
-    }
-    @media (max-width: 430px) {
-      .masthead-inner { width: calc(100% - 1.5rem); gap: .35rem; }
-      .table-switch { padding-inline: .25rem; gap: .4rem; }
-      .portfolio { padding-inline: .5rem; }
+    @media (max-width: 760px) {
+      .games, .apps .wrap { padding-block: 84px; }
+      .game, .game:nth-child(odd) { grid-template-columns: 1fr; gap: 24px; }
+      .game:nth-child(odd) .shot { order: 0; }
+      .guide ol, .app-grid { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
-      :root { scroll-behavior: auto; }
-      *, *::before, *::after { transition: none !important; }
+      html { scroll-behavior: auto; }
+      .shot img, .button { transition: none; }
+      .shot:hover img { transform: none; }
     }
   </style>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
-  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <defs>
-      <!-- Map the original green and vermilion print to sage and copper on the felt. -->
-      <filter id="moonlit-ink" color-interpolation-filters="sRGB">
-        <feColorMatrix type="matrix" values="
-           .12 0 -.88 0 .76
-          -.39 0 -.47 0 .86
-          -.43 0 -.31 0 .74
-             0 0    0 1   0"/>
-      </filter>
-    </defs>
-    <symbol id="sun-pip" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
-    <symbol id="moon-pip" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M16 2a9 9 0 1 0 5 14.6A9.2 9.2 0 0 1 16 2Z M20 2l.9 2.5L23 5.4l-2.1.9L20 9l-.9-2.7-2.1-.9 2.1-.9Z"/></symbol>
-    <symbol id="arrow-up-right" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
-    <symbol id="arrow-down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
-    <symbol id="arrow-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
-    <symbol id="dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3.5"/><path d="M7.5 7.5h.01m9 0h.01M12 12h.01m-4.51 4.5h.01m9 0h.01" stroke-width="2.8"/></symbol>
-    <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
-  </svg>
 
-  <header class="masthead">
-    <div class="wrap masthead-inner">
-      <a class="wordmark" href="#top"><span class="brand-mark" aria-hidden="true">A</span>My Works</a>
-      <nav class="main-nav" aria-label="Main navigation">
-        <a href="#apps" data-view-link>Apps</a>
-        <a href="#games" data-view-link>Games</a>
+  <header class="hero">
+    <picture class="scene">
+      <source media="(max-width: 1100px)" srcset="artwork/hero-small-900.webp 900w, artwork/hero-small-1800.webp 1800w" sizes="100vw" width="1800" height="1385">
+      <img src="artwork/hero-1920.webp" srcset="artwork/hero-1920.webp 1920w, artwork/hero-2880.webp 2880w, artwork/hero-3840.webp 3840w" sizes="100vw" width="3840" height="2160" alt="Boxed games and apps stacked in sunlight from a tall window" fetchpriority="high">
+    </picture>
+    <div class="bar">
+      <a href="#top">Aayush Budhathoki</a>
+      <nav aria-label="Main">
+        <a href="#games">Games</a>
+        <a href="#apps">Apps</a>
+        <a href="https://aayushbudhathoki.com.np">Portfolio</a>
       </nav>
-      <div class="masthead-tools">
-        <button class="table-switch" id="after-hours" type="button" aria-pressed="false" hidden>
-          <span class="light-card" aria-hidden="true">
-            <span class="card-face sun-face"><svg class="icon"><use href="#sun-pip"/></svg></span>
-            <span class="card-face moon-face"><svg class="icon"><use href="#moon-pip"/></svg></span>
-          </span>
-          <span class="switch-label">After hours</span>
-        </button>
-        <a class="portfolio" href="https://aayushbudhathoki.com.np">Portfolio <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+    </div>
+    <div class="intro">
+      <h1>Lowkey<br>Builds</h1>
+      <p>Browser party games, web apps, and tools I’m building.</p>
+      <div class="actions">
+        <a class="button" href="#games">Play a game</a>
+        <a class="button plain" href="#apps">See the apps</a>
       </div>
     </div>
   </header>
 
   <main id="main">
-    <section class="wrap cover" aria-labelledby="headline">
-      <div class="cover-copy">
-        <p class="eyebrow label">Aayush Budhathoki</p>
-        <h1 id="headline">My <em>works.</em></h1>
-        <p class="intro">Browser party games, web apps, and tools I’m building.</p>
-        <div class="cover-actions">
-          <a class="button primary" href="#apps" data-view-link>Explore apps <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
-          <a class="button" href="#games" data-view-link>Explore games <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
-        </div>
+    <section class="wrap games" id="games" aria-labelledby="games-title">
+      <div class="games-head">
+        <h2 class="title" id="games-title">Game night,<br><i>anyone?</i></h2>
+        <p>Four free games for friends around the same table. Share a four-letter code and play right on your phones. Co-created with <a href="https://aaryandhakal.com.np">Aaryan Dhakal</a>.</p>
       </div>
-      <img class="cover-art" src="artwork/tabletop.webp" alt="" width="1248" height="832" fetchpriority="high">
-    </section>
-
-    <section class="apps" id="apps" aria-labelledby="apps-title">
-      <div class="wrap">
-        <div class="apps-heading">
-          <h2 class="section-title" id="apps-title">Apps &amp; tools</h2>
-        </div>
-        <div class="app-grid">
-          <article class="app-card app-feature">
-            <div class="app-preview full-bleed cinema-preview">
-              <img src="artwork/apps/book-your-seat.webp" alt="Rows of red cinema seats" width="728" height="408" loading="lazy">
-            </div>
-            <div class="app-body">
-              <span class="label">Cinema booking · Web app</span>
-              <h3>Book Your Seat</h3>
-              <p>Find a movie, pick a showtime, and choose your seats on an interactive map. Get a digital ticket with a QR code.</p>
-              <div class="app-actions">
-                <a href="https://book-your-seat.aayushbudhathoki.com.np/" aria-label="Book Your Seat website">Website <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
-                <a href="https://github.com/Aayush0966/book-your-seat" aria-label="Book Your Seat on GitHub">GitHub <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
-              </div>
-            </div>
-          </article>
-          <article class="app-card">
-            <div class="app-preview cv-preview">
-              <img src="artwork/apps/prime-cv.webp" alt="Prime CV homepage with examples of résumé templates" width="1600" height="774" loading="lazy">
-            </div>
-            <div class="app-body">
-              <span class="label">Résumé builder · Web app</span>
-              <h3>Prime CV</h3>
-              <p>Build a résumé, preview it in different templates, and export it as a PDF.</p>
-              <div class="app-actions">
-                <a href="https://primecv.vercel.app/" aria-label="Prime CV website">Website <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
-              </div>
-            </div>
-          </article>
-          <article class="app-card">
-            <div class="app-preview travel-preview">
-              <img src="artwork/apps/blissful-himalayas.webp" alt="Blissful Himalayas homepage with a mountain backdrop and trek search" width="1600" height="826" loading="lazy">
-            </div>
-            <div class="app-body">
-              <span class="label">Travel · Website</span>
-              <h3>Blissful Himalayas</h3>
-              <p>Explore trekking regions in Nepal, compare routes, and find guided trips in the Himalayas.</p>
-              <div class="app-actions">
-                <a href="https://blissfulhimalayas.com/" aria-label="Blissful Himalayas website">Website <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
-              </div>
-            </div>
-          </article>
-          <article class="app-card">
-            <div class="app-preview full-bleed">
-              <img src="artwork/apps/scribe.webp" alt="A terminal window dissolving into an audio waveform" width="1200" height="800" loading="lazy">
-              <span class="preview-caption">Illustration</span>
-            </div>
-            <div class="app-body">
-              <span class="label">Transcription · Linux</span>
-              <h3>Scribe</h3>
-              <p>Transcribe meetings live in your terminal and save a plain-text transcript. Audio stays on your machine.</p>
-              <div class="app-actions">
-                <a href="https://github.com/Aayush0966/scribe" aria-label="Scribe on GitHub">GitHub <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
-              </div>
-            </div>
-          </article>
-          <article class="app-card app-ongoing">
-            <div class="app-preview full-bleed">
-              <img src="artwork/apps/wave.webp" alt="Overlapping glass chat bubbles" width="1200" height="800" loading="lazy">
-              <span class="preview-caption">Illustration</span>
-            </div>
-            <div class="app-body">
-              <div class="app-meta"><span class="label">Messaging · Web &amp; mobile</span><span class="app-status">Ongoing</span></div>
-              <h3>Wave</h3>
-              <p>A messaging app with chat search, online presence, and a friends list.</p>
-              <div class="app-actions">
-                <a href="https://wave-five-pi.vercel.app/" aria-label="Wave website">Website <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
-                <a href="https://github.com/Aayush0966/wave" aria-label="Wave on GitHub">GitHub <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
-              </div>
-            </div>
-          </article>
-          <article class="app-card app-ongoing">
-            <div class="app-preview full-bleed">
-              <img src="artwork/apps/novaassist.webp" alt="An Android figure surrounded by an alarm clock, a notebook, and a sound wave" width="1200" height="800" loading="lazy">
-              <span class="preview-caption">Illustration</span>
-            </div>
-            <div class="app-body">
-              <div class="app-meta"><span class="label">Personal assistant · Android</span><span class="app-status">Ongoing</span></div>
-              <h3>NovaAssist</h3>
-              <p>An offline Android assistant in development for managing reminders, tasks, notes, and timers with typed or spoken commands.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-<section class="wrap collection" id="games" aria-labelledby="collection-title">
-      <div class="collection-heading">
+      <article class="game" id="prompt-party">
+        <a class="shot" href="https://promptparty.lowkeybuilds.dev" tabindex="-1" aria-hidden="true"><img src="artwork/prompt-party-640.webp" srcset="artwork/prompt-party-640.webp 640w, artwork/prompt-party-1200.webp 1200w" sizes="(max-width: 760px) 92vw, 52vw" width="1200" height="1200" alt="" loading="lazy"></a>
         <div>
-          <h2 class="section-title" id="collection-title">Game night, <em>anyone?</em></h2>
-          <p class="intro">Four free games for friends around the same table. Share a four-letter code and play right on your phones.</p>
-          <p class="game-credit">Co-created with <a href="https://aaryandhakal.com.np">Aaryan Dhakal</a></p>
+          <h3>Prompt Party</h3>
+          <p>Write a ridiculous prompt, let AI draw it, then guess which friend wrote it.</p>
+          <a class="button" href="https://promptparty.lowkeybuilds.dev">Play Prompt Party</a>
         </div>
-        <div class="collection-actions">
-          <a class="text-button" href="#how-to-play">How to play</a>
-          <button class="button with-js" id="roll" type="button" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#dice"/></svg>Roll the dice</button>
+      </article>
+      <article class="game" id="big-fat-lie">
+        <a class="shot" href="https://bigfatlie.lowkeybuilds.dev" tabindex="-1" aria-hidden="true"><img src="artwork/big-fat-lie-640.webp" srcset="artwork/big-fat-lie-640.webp 640w, artwork/big-fat-lie-1200.webp 1200w" sizes="(max-width: 760px) 92vw, 52vw" width="1200" height="1200" alt="" loading="lazy"></a>
+        <div>
+          <h3>Big Fat Lie</h3>
+          <p>Make up a convincing answer to a strange trivia question and fool your friends.</p>
+          <a class="button" href="https://bigfatlie.lowkeybuilds.dev">Play Big Fat Lie</a>
         </div>
-      </div>
-      <div class="game-grid" id="games-grid">
-        <article class="game drawing" id="prompt-party">
-          <a class="art-link" href="https://prompt-party-nu.vercel.app" tabindex="-1" aria-label="Play Prompt Party">
-            <img class="game-cover" src="artwork/prompt-party.webp" alt="" width="960" height="640">
-          </a>
-          <div class="game-body">
-            <span class="genre label">AI drawing</span>
-            <h3>Prompt Party</h3>
-            <p>Write a ridiculous prompt, let AI draw it, then guess which friend wrote it.</p>
-            <div class="game-foot">
-              <a class="play" href="https://prompt-party-nu.vercel.app" aria-label="Play Prompt Party">Play game <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
-              <button class="text-button with-js" type="button" aria-label="Prompt Party details" aria-haspopup="dialog">Details</button>
-            </div>
-          </div>
-        </article>
-        <article class="game bluffing" id="big-fat-lie">
-          <a class="art-link" href="https://big-fat-lie-wine.vercel.app" tabindex="-1" aria-label="Play Big Fat Lie">
-            <img class="game-cover" src="artwork/big-fat-lie.webp" alt="" width="960" height="640">
-          </a>
-          <div class="game-body">
-            <span class="genre label">Bluffing &amp; trivia</span>
-            <h3>Big Fat Lie</h3>
-            <p>Make up a convincing answer to a strange trivia question and fool your friends.</p>
-            <div class="game-foot">
-              <a class="play" href="https://big-fat-lie-wine.vercel.app" aria-label="Play Big Fat Lie">Play game <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
-              <button class="text-button with-js" type="button" aria-label="Big Fat Lie details" aria-haspopup="dialog">Details</button>
-            </div>
-          </div>
-        </article>
-        <article class="game wordplay" id="zingerbread">
-          <a class="art-link" href="https://zingerbread.vercel.app" tabindex="-1" aria-label="Play Zingerbread">
-            <img class="game-cover" src="artwork/zingerbread.webp" alt="" width="960" height="640">
-          </a>
-          <div class="game-body">
-            <span class="genre label">Comedy duel</span>
-            <h3>Zingerbread</h3>
-            <p>Trade quick-fire quips and vote for the answer that makes the room laugh.</p>
-            <div class="game-foot">
-              <a class="play" href="https://zingerbread.vercel.app" aria-label="Play Zingerbread">Play game <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
-              <button class="text-button with-js" type="button" aria-label="Zingerbread details" aria-haspopup="dialog">Details</button>
-            </div>
-          </div>
-        </article>
-        <article class="game auction" id="auction-draft">
-          <a class="art-link" href="https://auction-draft-aayush-chettris-projects.vercel.app" tabindex="-1" aria-label="Play Auction Draft">
-            <img class="game-cover" src="artwork/auction-draft.webp" alt="" width="960" height="640">
-          </a>
-          <div class="game-body">
-            <span class="genre label">Live bidding</span>
-            <h3>Auction Draft</h3>
-            <p>Outbid your friends for a dream lineup, then let the AI judge pick the winner.</p>
-            <div class="game-foot">
-              <a class="play" href="https://auction-draft-aayush-chettris-projects.vercel.app" aria-label="Play Auction Draft">Play game <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
-              <button class="text-button with-js" type="button" aria-label="Auction Draft details" aria-haspopup="dialog">Details</button>
-            </div>
-          </div>
-        </article>
-      </div>
+      </article>
+      <article class="game" id="zingerbread">
+        <a class="shot" href="https://zingerbread.vercel.app" tabindex="-1" aria-hidden="true"><img src="artwork/zingerbread-640.webp" srcset="artwork/zingerbread-640.webp 640w, artwork/zingerbread-1200.webp 1200w" sizes="(max-width: 760px) 92vw, 52vw" width="1200" height="1200" alt="" loading="lazy"></a>
+        <div>
+          <h3>Zingerbread</h3>
+          <p>Trade quick-fire quips and vote for the answer that makes the room laugh.</p>
+          <a class="button" href="https://zingerbread.vercel.app">Play Zingerbread</a>
+        </div>
+      </article>
+      <article class="game" id="auction-draft">
+        <a class="shot" href="https://auctiondraft.lowkeybuilds.dev" tabindex="-1" aria-hidden="true"><img src="artwork/auction-draft-640.webp" srcset="artwork/auction-draft-640.webp 640w, artwork/auction-draft-1200.webp 1200w" sizes="(max-width: 760px) 92vw, 52vw" width="1200" height="1200" alt="" loading="lazy"></a>
+        <div>
+          <h3>Auction Draft</h3>
+          <p>Outbid your friends for a dream lineup, then let the room vote for the best one.</p>
+          <a class="button" href="https://auctiondraft.lowkeybuilds.dev">Play Auction Draft</a>
+        </div>
+      </article>
     </section>
 
     <section class="guide" id="how-to-play" aria-labelledby="guide-title">
-      <div class="wrap guide-inner">
-        <h2 class="section-title" id="guide-title">How to play</h2>
-        <ol class="steps">
+      <div class="wrap">
+        <h2 id="guide-title">How to play</h2>
+        <ol>
           <li><h3>Pick a game</h3><p>Choose a game from the collection and open a room in your browser.</p></li>
           <li><h3>Share the code</h3><p>Give your friends the four-letter room code so they can join on their phones.</p></li>
           <li><h3>Play together</h3><p>Once everyone is in, start the first round and follow the prompts.</p></li>
@@ -547,146 +207,75 @@
       </div>
     </section>
 
-      </main>
+    <section class="apps" id="apps" aria-labelledby="apps-title">
+      <div class="wrap">
+        <h2 class="title" id="apps-title">Apps &amp; tools</h2>
+        <div class="app-grid">
+          <article class="app">
+            <a class="shot" href="https://bookyourseat.lowkeybuilds.dev" tabindex="-1" aria-hidden="true"><img src="artwork/book-your-seat-640.webp" srcset="artwork/book-your-seat-640.webp 640w, artwork/book-your-seat-1200.webp 1200w" sizes="(max-width: 760px) 92vw, (max-width: 960px) 46vw, 30vw" width="1200" height="1200" alt="" loading="lazy"></a>
+            <h3>Book Your Seat</h3>
+            <p>Pick a film and showtime, look around in 3D from any seat, and get your ticket as a QR code.</p>
+            <div class="links"><a href="https://bookyourseat.lowkeybuilds.dev" aria-label="Book Your Seat website">Website</a><a href="https://github.com/Aayush0966/book-your-seat" aria-label="Book Your Seat on GitHub">GitHub</a></div>
+          </article>
+          <article class="app">
+            <a class="shot" href="https://primecv.lowkeybuilds.dev" tabindex="-1" aria-hidden="true"><img src="artwork/prime-cv-640.webp" srcset="artwork/prime-cv-640.webp 640w, artwork/prime-cv-1200.webp 1200w" sizes="(max-width: 760px) 92vw, (max-width: 960px) 46vw, 30vw" width="1200" height="1200" alt="" loading="lazy"></a>
+            <h3>Prime CV</h3>
+            <p>Build a CV for your role, preview it in eight templates, and download it as a PDF. No account needed.</p>
+            <div class="links"><a href="https://primecv.lowkeybuilds.dev" aria-label="Prime CV website">Website</a><a href="https://github.com/Aayush0966/PRIME-CV" aria-label="Prime CV on GitHub">GitHub</a></div>
+          </article>
+          <article class="app">
+            <a class="shot" href="https://wave.lowkeybuilds.dev" tabindex="-1" aria-hidden="true"><img src="artwork/wave-640.webp" srcset="artwork/wave-640.webp 640w, artwork/wave-1200.webp 1200w" sizes="(max-width: 760px) 92vw, (max-width: 960px) 46vw, 30vw" width="1200" height="1200" alt="" loading="lazy"></a>
+            <h3>Wave</h3>
+            <p>Private messaging with voice notes, photos, and calls.</p>
+            <div class="links"><a href="https://wave.lowkeybuilds.dev" aria-label="Wave website">Website</a><a href="https://github.com/Aayush0966/wave" aria-label="Wave on GitHub">GitHub</a></div>
+          </article>
+          <article class="app">
+            <a class="shot" href="https://blissfulhimalayas.com" tabindex="-1" aria-hidden="true"><img src="artwork/blissful-himalayas-640.webp" srcset="artwork/blissful-himalayas-640.webp 640w, artwork/blissful-himalayas-1200.webp 1200w" sizes="(max-width: 760px) 92vw, (max-width: 960px) 46vw, 30vw" width="1200" height="1200" alt="" loading="lazy"></a>
+            <h3>Blissful Himalayas</h3>
+            <p>Explore trekking regions in Nepal, compare routes, and find guided trips in the Himalayas.</p>
+            <div class="links"><a href="https://blissfulhimalayas.com" aria-label="Blissful Himalayas website">Website</a></div>
+          </article>
+          <article class="app">
+            <a class="shot" href="https://streetahari.lowkeybuilds.dev" tabindex="-1" aria-hidden="true"><img src="artwork/streetahari-640.webp" srcset="artwork/streetahari-640.webp 640w, artwork/streetahari-1200.webp 1200w" sizes="(max-width: 760px) 92vw, (max-width: 960px) 46vw, 30vw" width="1200" height="1200" alt="" loading="lazy"></a>
+            <h3>Streetahari <i>ongoing</i></h3>
+            <p>Explore a living 3D copy of Itahari, Nepal, built from its real streets and buildings.</p>
+            <div class="links"><a href="https://streetahari.lowkeybuilds.dev" aria-label="Streetahari website">Website</a><a href="https://github.com/Aayush0966/Streetahari" aria-label="Streetahari on GitHub">GitHub</a></div>
+          </article>
+          <article class="app">
+            <a class="shot" href="https://faultline.lowkeybuilds.dev" tabindex="-1" aria-hidden="true"><img src="artwork/faultline-640.webp" srcset="artwork/faultline-640.webp 640w, artwork/faultline-1200.webp 1200w" sizes="(max-width: 760px) 92vw, (max-width: 960px) 46vw, 30vw" width="1200" height="1200" alt="" loading="lazy"></a>
+            <h3>Faultline</h3>
+            <p>A Chrome and Firefox extension that catches broken links, slow pages, and layout bugs before launch.</p>
+            <div class="links"><a href="https://faultline.lowkeybuilds.dev" aria-label="Faultline website">Website</a><a href="https://github.com/Aayush0966/faultLine" aria-label="Faultline on GitHub">GitHub</a></div>
+          </article>
+          <article class="app">
+            <a class="shot" href="https://scribe.lowkeybuilds.dev" tabindex="-1" aria-hidden="true"><img src="artwork/scribe-640.webp" srcset="artwork/scribe-640.webp 640w, artwork/scribe-1200.webp 1200w" sizes="(max-width: 760px) 92vw, (max-width: 960px) 46vw, 30vw" width="1200" height="1200" alt="" loading="lazy"></a>
+            <h3>Scribe</h3>
+            <p>Transcribe meetings live in your Linux terminal and save a plain-text transcript. Audio stays on your machine.</p>
+            <div class="links"><a href="https://scribe.lowkeybuilds.dev" aria-label="Scribe website">Website</a><a href="https://github.com/Aayush0966/scribe" aria-label="Scribe on GitHub">GitHub</a></div>
+          </article>
+          <article class="app">
+            <a class="shot" href="https://plymandu.com.np" tabindex="-1" aria-hidden="true"><img src="artwork/plymandu-640.webp" srcset="artwork/plymandu-640.webp 640w, artwork/plymandu-1200.webp 1200w" sizes="(max-width: 760px) 92vw, (max-width: 960px) 46vw, 30vw" width="1200" height="1200" alt="" loading="lazy"></a>
+            <h3>Plymandu</h3>
+            <p>Browse plywood, laminates, doors, and hardware from a Kathmandu showroom.</p>
+            <div class="links"><a href="https://plymandu.com.np" aria-label="Plymandu website">Website</a></div>
+          </article>
+          <article class="app">
+            <a class="shot" href="https://github.com/Aayush0966/NovaAssist" tabindex="-1" aria-hidden="true"><img src="artwork/novaassist-640.webp" srcset="artwork/novaassist-640.webp 640w, artwork/novaassist-1200.webp 1200w" sizes="(max-width: 760px) 92vw, (max-width: 960px) 46vw, 30vw" width="1200" height="1200" alt="" loading="lazy"></a>
+            <h3>NovaAssist <i>ongoing</i></h3>
+            <p>An offline Android assistant for reminders, tasks, notes, and timers, by touch or by voice.</p>
+            <div class="links"><a href="https://github.com/Aayush0966/NovaAssist" aria-label="NovaAssist on GitHub">GitHub</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
 
-  <footer class="wrap footer">
-    <p><a href="https://aayushbudhathoki.com.np">Aayush Budhathoki</a></p>
-    <a href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#arrow-up"/></svg></a>
+  <footer class="foot">
+    <div class="wrap">
+      <a href="https://aayushbudhathoki.com.np">Aayush Budhathoki</a>
+      <p>Streetahari map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></p>
+      <a href="#top">Back to top</a>
+    </div>
   </footer>
-
-  <dialog id="game-dialog" aria-labelledby="dialog-title">
-    <div class="dialog-inner">
-      <div class="dialog-top">
-        <span class="label" id="dialog-label">Game details</span>
-        <form method="dialog"><button class="close" aria-label="Close game details" autofocus><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button></form>
-      </div>
-      <div class="dialog-game">
-        <img id="dialog-art" alt="" width="114" height="76">
-        <h2 id="dialog-title" aria-live="polite"></h2>
-      </div>
-      <div class="dialog-content" id="dialog-content"></div>
-      <div class="dialog-actions">
-        <a class="button primary" id="dialog-play">Play game <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
-        <button class="button" id="reroll" type="button"><svg class="icon" aria-hidden="true"><use href="#dice"/></svg>Roll again</button>
-      </div>
-    </div>
-  </dialog>
-
-  <template id="prompt-party-info">
-    <p class="specs">5 modes · AI-drawn party game</p>
-    <div class="modes" role="group" aria-label="Prompt Party modes">
-      <button type="button" aria-pressed="true" data-note="Write a weird prompt, have AI illustrate it, and guess who wrote what.">Guess Who</button>
-      <button type="button" aria-pressed="false" data-note="Everyone tries to ruin the prompt on purpose. Bluff your way out when the art drops.">Sabotage</button>
-      <button type="button" aria-pressed="false" data-note="Write the worst possible description so the AI produces glorious nonsense.">Draw Bad</button>
-      <button type="button" aria-pressed="false" data-note="One player gets a slightly different prompt and has to blend in with the room.">Impostor</button>
-      <button type="button" aria-pressed="false" data-note="Draft a celebrity lookalike prompt from the bank and guide guesses with close hints.">Guest Star</button>
-    </div>
-    <p class="mode-note" aria-live="polite">Write a weird prompt, have AI illustrate it, and guess who wrote what.</p>
-  </template>
-  <template id="big-fat-lie-info">
-    <p class="specs">2+ players · 6 rounds</p>
-    <p>Bluff your way through 145 questions across 12 categories. Everyone submits a fake answer, then votes for the one they think is true. Score points for spotting the truth and for every friend who picks your lie.</p>
-  </template>
-  <template id="zingerbread-info">
-    <p class="specs">3–8 players · 142 prompts</p>
-    <p>Schmitty hosts a head-to-head comedy duel. Write answers to oddball prompts, win the room’s vote, and face The Last Lash or Thriplash finale.</p>
-    <p class="host-line" aria-live="polite">“Schmitty here. Get weird, vote honest, no mercy.”</p>
-    <button type="button" class="quote-next">Next quip</button>
-  </template>
-  <template id="auction-draft-info">
-    <p class="specs">2+ players · Live bidding</p>
-    <p>Bid on Avengers, football stars, movie icons and more. When the gavel falls, the lot is yours. After the last bid, the AI judge crowns the best collection.</p>
-  </template>
-
-  <script>
-    const games = Array.from(document.querySelectorAll('#games-grid .game'));
-    const dialog = document.getElementById('game-dialog');
-    const content = document.getElementById('dialog-content');
-    const reroll = document.getElementById('reroll');
-    const quips = [
-      '“Schmitty here. Get weird, vote honest, no mercy.”',
-      '“QUIPLASH! A clean sweep! Somebody frame that answer.”',
-      '“JINX! Same exact brain cell, zero points for either of you.”',
-      '“Final round. One prompt, one vote each, massive points.”'
-    ];
-    let activeGame;
-    let quipIndex = 0;
-
-    function showGame(game, randomPick) {
-      activeGame = game;
-      quipIndex = 0;
-      const title = game.querySelector('h3').textContent;
-      document.getElementById('dialog-title').textContent = title;
-      document.getElementById('dialog-label').textContent = randomPick ? 'Your random pick' : 'Game details';
-      document.getElementById('dialog-art').src = game.querySelector('img').src;
-      const play = document.getElementById('dialog-play');
-      play.href = game.querySelector('.play').href;
-      play.setAttribute('aria-label', 'Play ' + title);
-      const template = document.getElementById(game.id + '-info');
-      content.replaceChildren(template.content.cloneNode(true));
-      reroll.hidden = !randomPick;
-      if (!dialog.open) dialog.showModal();
-    }
-
-    function pickGame() {
-      const choices = dialog.open ? games.filter(game => game !== activeGame) : games;
-      showGame(choices[Math.floor(Math.random() * choices.length)], true);
-    }
-
-    games.forEach(game => {
-      game.querySelector('.text-button').addEventListener('click', () => showGame(game, false));
-    });
-    document.getElementById('roll').addEventListener('click', pickGame);
-    reroll.addEventListener('click', pickGame);
-
-    content.addEventListener('click', event => {
-      const button = event.target.closest('button');
-      if (!button) return;
-      if (button.hasAttribute('data-note')) {
-        content.querySelector('[aria-pressed="true"]').setAttribute('aria-pressed', 'false');
-        button.setAttribute('aria-pressed', 'true');
-        content.querySelector('.mode-note').textContent = button.dataset.note;
-      }
-      if (button.classList.contains('quote-next')) {
-        quipIndex = (quipIndex + 1) % quips.length;
-        content.querySelector('.host-line').textContent = quips[quipIndex];
-      }
-    });
-    dialog.addEventListener('click', event => {
-      if (event.target === dialog) dialog.close();
-    });
-    if (typeof dialog.showModal === 'function') document.documentElement.classList.add('interactive');
-  </script>
-  <script>
-    const gamesSection = document.getElementById('games');
-    const guideSection = document.getElementById('how-to-play');
-    const appsSection = document.getElementById('apps');
-    const navLinks = document.querySelectorAll('.main-nav [data-view-link]');
-
-    function showCollection(showApps) {
-      gamesSection.hidden = showApps;
-      guideSection.hidden = showApps;
-      appsSection.hidden = !showApps;
-      navLinks.forEach(link => {
-        if ((link.hash === '#apps') === showApps) link.setAttribute('aria-current', 'true');
-        else link.removeAttribute('aria-current');
-      });
-    }
-
-    function showCollectionFromHash() {
-      if (location.hash === '#top' || location.hash === '#main') return;
-      showCollection(location.hash !== '#games' && location.hash !== '#how-to-play');
-    }
-
-    document.querySelectorAll('[data-view-link]').forEach(link => {
-      link.addEventListener('click', event => {
-        if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
-          showCollection(link.hash === '#apps');
-        }
-      });
-    });
-    showCollection(location.hash !== '#games' && location.hash !== '#how-to-play');
-    window.addEventListener('hashchange', showCollectionFromHash);
-  </script>
 </body>
 </html>
